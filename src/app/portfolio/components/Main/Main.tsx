@@ -12,12 +12,12 @@ import { prefersReducedMotion } from '@/app/utils/animation';
 
 const Main = () => {
     useLayoutEffect(() => {
-        if (prefersReducedMotion()) return;
-
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const cards = document.querySelectorAll(`.${styles.projectCard}`);
+
+            if (prefersReducedMotion()) return;
 
             cards.forEach((card) => {
                 const title = card.querySelector(`.${styles.projectTitle}`);
@@ -45,9 +45,10 @@ const Main = () => {
                     {
                         opacity: 0,
                         y: 20,
-                        duration: 0.4,
+                        filter: 'blur(2px)',
+                        duration: 0.6,
                         ease: 'power2.out',
-                        stagger: 0.05,
+                        stagger: 0.08,
                     },
                     '-=0.2'
                 );
@@ -61,7 +62,7 @@ const Main = () => {
                         ease: 'power2.out',
                         stagger: 0.05,
                     },
-                    '-=0.1'
+                    '-=0.2'
                 );
             });
 
@@ -69,17 +70,6 @@ const Main = () => {
         });
 
         return () => {
-            ScrollTrigger.getAll()
-                .filter((st) => {
-                    const trigger = st.vars.trigger;
-                    return (
-                        trigger instanceof Element &&
-                        document
-                            .querySelector(`#${styles.mainPortfolio}`)
-                            ?.contains(trigger)
-                    );
-                })
-                .forEach((st) => st.kill());
             ctx.revert();
         };
     }, []);
