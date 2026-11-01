@@ -56,8 +56,9 @@
                 display: flex;
                 img {
                     width: 100%;
-                    max-width: 400px;
-                    height: fit-content;
+                    max-width: 250px;
+                    min-width: 250px;
+                    height: auto;
                     border: 2px solid $dark;
                     border-radius: 10px;
                     opacity: 0.85;
@@ -67,6 +68,7 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
+                overflow-anchor: none;
                 p {
                     line-height: 30px;
                     margin: 10px 0;
@@ -85,9 +87,9 @@
                     display: flex;
                     flex-direction: column;
                     gap: 20px;
-                    height: 0;
-                    opacity: 0;
-                    overflow: hidden;
+                    height: auto;
+                    opacity: 1;
+                    overflow: visible;
                 }
                 button {
                     position: relative;
@@ -142,7 +144,7 @@
                 flex-direction: row;
                 .contentImageProfile {
                     img {
-                        min-width: 350px;
+                        min-width: 250px;
                     }
                 }
                 .contentTextProfile {

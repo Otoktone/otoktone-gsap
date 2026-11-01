@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Presentation.module.scss';
+import { prefersReducedMotion } from '@/app/utils/animation';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +12,8 @@ const Presentation = () => {
     const linesRef = useRef<(HTMLParagraphElement | null)[]>([]);
 
     useEffect(() => {
+        if (prefersReducedMotion()) return;
+
         const updateOpacity = () => {
             const viewportHeight = window.innerHeight;
 

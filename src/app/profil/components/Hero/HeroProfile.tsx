@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import { fadeIn } from '@/app/utils/animation';
+import { fadeIn, prefersReducedMotion } from '@/app/utils/animation';
 import styles from './HeroProfile.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,22 +15,30 @@ const HeroProfile = () => {
     const backgroundRef = useRef<HTMLDivElement>(null);
     const h1Ref = useRef<HTMLHeadingElement>(null);
 
-    useEffect(() => {
-        fadeIn(backgroundRef.current, 0, 0.5, 3);
-        fadeIn(h1Ref.current, 0, 0.65, 3);
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            fadeIn(backgroundRef.current, 0, 0.5, 1.6);
+            fadeIn(h1Ref.current, 0, 0.65, 1.6);
 
-        if (!backgroundRef.current || !h1Ref.current) return;
-
-        gsap.to(h1Ref.current, {
-            yPercent: 200,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: backgroundRef.current,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-            },
+            if (
+                !prefersReducedMotion() &&
+                backgroundRef.current &&
+                h1Ref.current
+            ) {
+                gsap.to(h1Ref.current, {
+                    yPercent: 200,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: backgroundRef.current,
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true,
+                    },
+                });
+            }
         });
+
+        return () => ctx.revert();
     }, []);
 
     return (

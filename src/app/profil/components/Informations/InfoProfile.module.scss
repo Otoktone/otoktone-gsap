@@ -415,3 +415,22 @@
         }
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    #infoProfile {
+        .authorizedBadge,
+        .authorizedBadge::before,
+        .photoFrame::after,
+        .dataVal::before,
+        .dataVal.typing::after,
+        .statusDot {
+            animation: none;
+        }
+
+        .photoFrame::after,
+        .dataVal::before,
+        .dataVal.typing::after {
+            display: none;
+        }
+    }
+}

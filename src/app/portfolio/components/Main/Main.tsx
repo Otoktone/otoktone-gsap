@@ -8,9 +8,12 @@ import { useLayoutEffect } from 'react';
 import styles from './Main.module.scss';
 import { projects } from './projectsData';
 import Image from 'next/image';
+import { prefersReducedMotion } from '@/app/utils/animation';
 
 const Main = () => {
     useLayoutEffect(() => {
+        if (prefersReducedMotion()) return;
+
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -11,6 +11,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
 import styles from './Profile.module.scss';
+import { prefersReducedMotion } from '@/app/utils/animation';
 
 const LightPillar = dynamic(() => import('./LightPillar'), {
     ssr: false,
@@ -26,6 +27,7 @@ const Profile = () => {
     const age: number = Math.abs(ageDate.getUTCFullYear() - 1970);
 
     const scrollPositionRef = useRef<number>(0);
+    const hasInitializedText = useRef(false);
 
     const [isOpen, setIsOpen] = useState(false);
     const [isMobile, setIsMobile] = useState<boolean | null>(null);
@@ -35,35 +37,99 @@ const Profile = () => {
         (window.navigator.webdriver === true ||
             window.location.search.includes('lighthouse'));
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const el = textRef.current;
         if (!el) return;
 
         gsap.killTweensOf(el);
 
-        if (isOpen) {
-            const fullHeight = el.scrollHeight;
-
-            gsap.fromTo(
-                el,
-                { height: 0, opacity: 0 },
-                {
-                    height: fullHeight,
-                    opacity: 1,
-                    duration: 0.6,
-                    ease: 'power3.out',
-                    onComplete: () => {
-                        gsap.set(el, { height: 'auto' });
-                    },
-                }
-            );
-        } else {
-            gsap.to(el, {
-                height: 0,
-                opacity: 0,
-                duration: 0.5,
-                ease: 'power3.inOut',
+        if (prefersReducedMotion()) {
+            const showText =
+                isOpen || window.matchMedia('(min-width: 992px)').matches;
+            gsap.set(el, {
+                height: showText ? 'auto' : 0,
+                opacity: showText ? 1 : 0,
             });
+            el.style.overflow = showText ? '' : 'hidden';
+            hasInitializedText.current = true;
+            return;
+        }
+
+        if (!hasInitializedText.current && !isOpen) {
+            hasInitializedText.current = true;
+
+            if (window.matchMedia('(min-width: 992px)').matches) {
+                el.style.overflow = 'hidden';
+                const tween = gsap.to(el, {
+                    height: 0,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power3.inOut',
+                });
+                return () => {
+                    tween.kill();
+                };
+            }
+
+            try {
+                el.style.overflow = 'hidden';
+                gsap.set(el, { height: 0, opacity: 0 });
+            } catch {
+                el.style.height = 'auto';
+                el.style.opacity = '1';
+                el.style.overflow = '';
+            }
+            return;
+        }
+
+        hasInitializedText.current = true;
+
+        if (isOpen) {
+            const collapsedHeight = el.style.height;
+            el.style.height = 'auto';
+            el.style.overflow = 'hidden';
+            const fullHeight = el.getBoundingClientRect().height;
+            el.style.height = collapsedHeight;
+
+            try {
+                const tween = gsap.fromTo(
+                    el,
+                    { height: 0, opacity: 0 },
+                    {
+                        height: fullHeight,
+                        opacity: 1,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                        onComplete: () => {
+                            gsap.set(el, { height: 'auto' });
+                            el.style.overflow = '';
+                        },
+                    },
+                );
+                return () => {
+                    tween.kill();
+                };
+            } catch {
+                el.style.height = 'auto';
+                el.style.opacity = '1';
+                el.style.overflow = '';
+            }
+        } else {
+            try {
+                el.style.overflow = 'hidden';
+                const tween = gsap.to(el, {
+                    height: 0,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power3.inOut',
+                });
+                return () => {
+                    tween.kill();
+                };
+            } catch {
+                el.style.height = '0px';
+                el.style.opacity = '0';
+            }
         }
     }, [isOpen]);
 
@@ -197,7 +263,7 @@ const Profile = () => {
                             onClick={() => {
                                 if (!isOpen) {
                                     scrollPositionRef.current = window.scrollY;
-                                } else {
+                                } else if (!prefersReducedMotion()) {
                                     gsap.to(window, {
                                         scrollTo: scrollPositionRef.current,
                                         duration: 0.5,

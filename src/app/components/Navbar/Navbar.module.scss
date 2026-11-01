@@ -76,6 +76,13 @@
             width: 100%;
             .burger {
                 z-index: 99;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                line-height: 0;
                 .ham {
                     cursor: pointer;
                     transition: transform 400ms;
@@ -129,9 +136,12 @@
                 height: 100%;
                 background: $black;
                 transform: translateX(-100%);
-                transition: transform 0.35s ease-in-out,
-                    opacity 0.35s ease-in-out;
+                transition:
+                    transform 0.35s ease-in-out,
+                    opacity 0.35s ease-in-out,
+                    visibility 0s linear 0.35s;
                 opacity: 0;
+                visibility: hidden;
                 display: flex;
                 flex-direction: column;
                 z-index: 98;
@@ -167,7 +177,8 @@
                             font-weight: 800;
                             display: flex;
                             width: 100%;
-                            height: 100%;
+                            height: 1.1em;
+                            line-height: 1.1;
                             overflow: clip;
                             span {
                                 &:nth-child(2) {
@@ -240,6 +251,11 @@
                 .menu {
                     transform: translateX(0);
                     opacity: 1;
+                    visibility: visible;
+                    transition:
+                        transform 0.35s ease-in-out,
+                        opacity 0.35s ease-in-out,
+                        visibility 0s;
                     &::before {
                         content: '';
                     }
@@ -286,8 +302,10 @@
                 .menu {
                     position: initial;
                     opacity: 1;
+                    visibility: visible;
                     height: auto;
                     transform: translateX(0);
+                    transition: none;
                     flex-direction: row;
                     align-items: center;
                     justify-content: end;
@@ -307,6 +325,20 @@
                         position: initial;
                         width: auto;
                     }
+                }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        .navbarContainer {
+            .menuContainer {
+                .burger .ham,
+                .burger .line,
+                .menu {
+                    transition: none;
                 }
             }
         }

@@ -11,18 +11,22 @@ const Navbar = () => {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const linksRef = useRef<HTMLLIElement[]>([]);
+    const burgerRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
-        animateLinks(linksRef);
+        return animateLinks(linksRef);
     }, []);
 
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'auto';
-        }
-    });
+        if (!isOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [isOpen]);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
@@ -33,7 +37,16 @@ const Navbar = () => {
     };
 
     return (
-        <nav className={styles.navbar}>
+        <nav
+            className={styles.navbar}
+            aria-label="Navigation principale"
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && isOpen) {
+                    closeMenu();
+                    burgerRef.current?.focus();
+                }
+            }}
+        >
             <div className={styles.navbarContainer}>
                 <div className={styles.logo}>
                     <Link href={'/'}>Otoktone</Link>
@@ -43,10 +56,15 @@ const Navbar = () => {
                         isOpen ? styles.active : ''
                     }`}
                 >
-                    <div
+                    <button
+                        ref={burgerRef}
+                        type="button"
                         className={`${styles.burger} ${
                             isOpen ? styles.active : ''
                         }`}
+                        aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+                        aria-expanded={isOpen}
+                        aria-controls="primary-navigation"
                         onClick={toggleMenu}
                     >
                         <svg
@@ -55,6 +73,8 @@ const Navbar = () => {
                             }`}
                             viewBox="0 0 100 100"
                             width="80"
+                            aria-hidden="true"
+                            focusable="false"
                         >
                             <path
                                 className={`${styles.line} ${styles.top}`}
@@ -69,8 +89,8 @@ const Navbar = () => {
                                 d="m 30,67 h 40 c 12.796276,0 15.357889,-11.717785 15.357889,-26.851538 0,-15.133752 -4.786586,-27.274118 -16.667516,-27.274118 -11.88093,0 -18.499247,6.994427 -18.435284,17.125656 l 0.252538,40"
                             />
                         </svg>
-                    </div>
-                    <div className={styles.menu}>
+                    </button>
+                    <div id="primary-navigation" className={styles.menu}>
                         <ul>
                             {['Accueil', 'Portfolio', 'Profil', 'Contact'].map(
                                 (text, index) => {
@@ -95,12 +115,20 @@ const Navbar = () => {
                                                         ? styles.active
                                                         : ''
                                                 }
+                                                aria-current={
+                                                    pathname === href
+                                                        ? 'page'
+                                                        : undefined
+                                                }
                                                 onClick={closeMenu}
                                             >
                                                 <span className="text1">
                                                     {text}
                                                 </span>
-                                                <span className="text2">
+                                                <span
+                                                    className="text2"
+                                                    aria-hidden="true"
+                                                >
                                                     {text}
                                                 </span>
                                             </Link>

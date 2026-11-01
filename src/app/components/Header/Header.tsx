@@ -1,27 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
-import { fadeIn } from "@/app/utils/animation";
-const Navbar = dynamic(() => import("@/app/components/Navbar/Navbar"), {
-  ssr: false,
-});
-import styles from "./Header.module.scss";
+import { useLayoutEffect, useRef } from 'react';
+import Navbar from '@/app/components/Navbar/Navbar';
+import { fadeIn } from '@/app/utils/animation';
+import styles from './Header.module.scss';
 
 const Header = () => {
-  const headerRef = useRef<HTMLHeadElement>(null);
+    const headerRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (!headerRef.current) return;
+    useLayoutEffect(() => {
+        const header = headerRef.current;
+        if (!header) return;
 
-    fadeIn(headerRef.current, 0, 1, 1.5);
-  });
+        const tween = fadeIn(header, 0, 1, 1.5);
+        return () => {
+            tween?.kill();
+        };
+    }, []);
 
-  return (
-    <header ref={headerRef} id={styles.header} className={styles.header}>
-      <Navbar />
-    </header>
-  );
+    return (
+        <header ref={headerRef} id={styles.header} className={styles.header}>
+            <Navbar />
+        </header>
+    );
 };
 
 export default Header;

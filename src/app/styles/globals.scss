@@ -4,9 +4,14 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    outline: none;
     -webkit-tap-highlight-color: transparent; // Pour les navigateurs basés sur WebKit
     -webkit-touch-callout: none; // Désactive le menu contextuel lors du clic prolongé
+}
+
+:focus-visible {
+    outline: 2px solid $electric;
+    outline-offset: 4px;
+    box-shadow: 0 0 10px rgba($electric, 0.35);
 }
 
 ::selection {
@@ -14,19 +19,29 @@
     background: rgba($color: $white, $alpha: 0.8);
 }
 
+html {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: $dark $black;
+}
+
 ::-webkit-scrollbar-track {
     background-color: $black;
 }
 
 ::-webkit-scrollbar {
-    width: 0;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
+    background-color: $dark;
     border-radius: 4px;
-    box-shadow:
-        rgba($white, 0.1) -30px -30px 60px -12px inset,
-        rgba($electric, 0.15) -60px -30px 60px -18px inset;
+    border: 2px solid $black;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: $electric;
 }
 
 body {

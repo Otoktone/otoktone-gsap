@@ -2,18 +2,20 @@
 
 .informationsContainer {
     width: 100%;
-    height: 100vh;
+    height: auto;
+    min-height: 100vh;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     background: $black;
     border-top: 1px solid $dark;
     .sectionsWrapper {
         position: relative;
         width: 100%;
-        height: 100%;
+        height: auto;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
         padding: 40px 20px;
         background-image: url('/cyber_background.jpg');
         background-repeat: no-repeat;
@@ -32,11 +34,10 @@
             );
         }
         .infoSection {
-            position: absolute;
+            position: relative;
             width: 100%;
             max-width: 1400px;
             padding: 40px 20px;
-            will-change: opacity, transform;
             .infoSectionHeader {
                 margin-bottom: 32px;
                 h2 {
@@ -80,6 +81,24 @@
             }
         }
     }
+
+    &.animated {
+        height: 100vh;
+        overflow: hidden;
+
+        .sectionsWrapper {
+            height: 100%;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+
+            .infoSection {
+                position: absolute;
+                will-change: opacity, transform;
+            }
+        }
+    }
 }
 
 @media (min-width: 992px) {
@@ -100,5 +119,12 @@
                 }
             }
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .informationsContainer .sectionsWrapper .infoSection {
+        opacity: 1;
+        transform: none;
     }
 }

@@ -69,7 +69,16 @@ const Footer = () => {
 
     useEffect(() => {
         if (linksRef.current.length === 0) return;
-        requestAnimationFrame(() => animateLinks(linksRef));
+
+        let cleanup: (() => void) | undefined;
+        const frameId = requestAnimationFrame(() => {
+            cleanup = animateLinks(linksRef);
+        });
+
+        return () => {
+            cancelAnimationFrame(frameId);
+            cleanup?.();
+        };
     }, []);
 
     return (

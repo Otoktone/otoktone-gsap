@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { fadeIn } from '@/app/utils/animation';
 import styles from './HeroMentions.module.scss';
 
@@ -11,9 +12,13 @@ const HeroMentions = () => {
     const backgroundRef = useRef<HTMLDivElement>(null);
     const h1Ref = useRef<HTMLHeadingElement>(null);
 
-    useEffect(() => {
-        fadeIn(backgroundRef.current, 0, 0.35, 3);
-        fadeIn(h1Ref.current, 0, 0.65, 3);
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            fadeIn(backgroundRef.current, 0, 0.35, 1.6);
+            fadeIn(h1Ref.current, 0, 0.65, 1.6);
+        });
+
+        return () => ctx.revert();
     }, []);
 
     return (
