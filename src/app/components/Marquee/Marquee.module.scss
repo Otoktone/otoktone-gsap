@@ -1,0 +1,36 @@
+@use './../../styles/variables.scss' as *;
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 40px;
+    border-top: 1px solid $dark;
+    .marqueeTrack {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 120s linear infinite;
+        will-change: transform;
+        .marqueeGroup {
+            display: flex;
+            flex: none;
+            gap: 20px;
+            padding-inline: 20px;
+            white-space: nowrap;
+            span {
+                color: rgba($white, 0.1);
+                font-family: $ubuntu;
+                font-size: clamp(2.5vw, 3.5vw, 5vw);
+                line-height: 1.5;
+                text-transform: uppercase;
+                font-weight: 800;
+                text-transform: uppercase;
+            }
+        }
+    }
+}
+
+@keyframes marqueeScroll {
+    to {
+        transform: translateX(-50%);
+    }
+}

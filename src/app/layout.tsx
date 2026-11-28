@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { Geist, Geist_Mono, Ubuntu } from 'next/font/google';
 import Intro from '@/app/components/Intro/Intro';
+import Marquee from '@/app/components/Marquee/Marquee';
 
 const Header = dynamic(() => import('@/app/components/Header/Header'));
 const Footer = dynamic(() => import('@/app/components/Footer/Footer'));
@@ -103,6 +104,7 @@ export default function RootLayout({
                 <Intro />
                 <Header />
                 <main>{children}</main>
+                <Marquee />
                 <Footer />
                 <CookieBanner />
                 <GoogleTagManager gtmId={GTM} />
