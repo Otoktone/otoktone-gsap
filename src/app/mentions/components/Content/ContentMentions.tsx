@@ -27,14 +27,22 @@ const ContentMentions = () => {
                     :
                     <br />
                     <br />
-                    <a href="https://www.scaleway.com/" target="_blank">
+                    <a
+                        href="https://www.scaleway.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         SCALEWAY
                     </a>
                     <br />
                     Siège social : 8 rue de la Ville l'Evêque, 75008 PARIS
                     <br />
                     Site web :{' '}
-                    <a href="https://www.scaleway.com" target="_blank">
+                    <a
+                        href="https://www.scaleway.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         https://www.scaleway.com
                     </a>
                 </p>
@@ -46,7 +54,11 @@ const ContentMentions = () => {
                     appartient à Alexandre Desmot, sauf mention contraire.
                     <br />
                     Les images utilisées sur le site provenant de{' '}
-                    <a href="https://www.freepik.com/" target="_blank">
+                    <a
+                        href="https://www.freepik.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Freepik
                     </a>{' '}
                     sont sous licence et respectent les conditions d'utilisation

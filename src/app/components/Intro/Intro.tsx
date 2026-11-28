@@ -20,7 +20,28 @@ const Intro = () => {
             return;
         }
 
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
         const ctx = gsap.context(() => {
+            if (prefersReducedMotion) {
+                if (textRef.current) {
+                    textRef.current.textContent = INTRO_TEXT;
+                }
+
+                gsap.to(overlayRef.current, {
+                    autoAlpha: 0,
+                    duration: 0.2,
+                    ease: 'power1.out',
+                    onComplete: () => {
+                        window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+                        setIsVisible(false);
+                    },
+                });
+                return;
+            }
+
             const typingState = { characters: 0 };
             const cursorBlink = gsap.to(cursorRef.current, {
                 opacity: 0,

@@ -169,6 +169,7 @@ const Profile = () => {
                                 <a
                                     href="https://www.adobe.com/"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     Adobe
                                 </a>
@@ -192,6 +193,7 @@ const Profile = () => {
                                 <a
                                     href="https://openclassrooms.com/"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     OpenClassrooms
                                 </a>{' '}
@@ -202,11 +204,16 @@ const Profile = () => {
                                 <a
                                     href="https://www.mydigitalschool.com/"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     MyDigitalSchool
                                 </a>{' '}
                                 et dans l'agence web vannetaise{' '}
-                                <a href="https://leadoff.fr" target="_blank">
+                                <a
+                                    href="https://leadoff.fr"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     LEADOFF
                                 </a>
                                 , où je travaille actuellement.

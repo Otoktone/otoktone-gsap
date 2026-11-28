@@ -101,9 +101,14 @@ export default function RootLayout({
             <body
                 className={`${geistSans.variable} ${geistMono.variable} ${ubuntu.variable}`}
             >
+                <a href="#main-content" className="skipLink">
+                    Aller au contenu
+                </a>
                 <Intro />
                 <Header />
-                <main>{children}</main>
+                <main id="main-content" tabIndex={-1}>
+                    {children}
+                </main>
                 <Marquee />
                 <Footer />
                 <CookieBanner />

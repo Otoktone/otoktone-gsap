@@ -36,7 +36,10 @@
             flex-direction: column;
             position: relative;
             width: 50%;
-            pointer-events: none;
+            pointer-events: auto;
+            &:focus-within {
+                animation-play-state: paused;
+            }
             .techCard {
                 padding: 20px;
                 background: rgba($color: $dark, $alpha: 0.75);
@@ -127,6 +130,17 @@
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tech {
+        .techContainer {
+            .leftColumn,
+            .rightColumn {
+                animation-play-state: paused;
             }
         }
     }

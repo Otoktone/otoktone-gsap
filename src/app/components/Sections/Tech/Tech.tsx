@@ -124,35 +124,59 @@ const Tech = () => {
         <section id={styles.tech}>
             <div className={styles.techContainer}>
                 <div className={styles.techLayout}></div>
-                {[...Array(4)].map((_, i) => (
-                    <div
-                        key={i}
-                        className={
-                            i % 2 === 0 ? styles.leftColumn : styles.rightColumn
-                        }
-                    >
-                        {technologies
-                            .concat(shuffleArray(technologies))
-                            .map((tech, index) => (
-                                <div key={index} className={styles.techCard}>
-                                    <a
-                                        href={tech.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <Image
-                                            src={tech.image}
-                                            alt={tech.name}
-                                            width={0}
-                                            height={0}
-                                            loading="lazy"
-                                        />
-                                        <span>{tech.name}</span>
-                                    </a>
-                                </div>
-                            ))}
-                    </div>
-                ))}
+                {[...Array(4)].map((_, i) => {
+                    const isDecorativeColumn = i !== 0;
+
+                    return (
+                        <div
+                            key={i}
+                            className={
+                                i % 2 === 0
+                                    ? styles.leftColumn
+                                    : styles.rightColumn
+                            }
+                            aria-hidden={isDecorativeColumn || undefined}
+                        >
+                            {technologies
+                                .concat(shuffleArray(technologies))
+                                .map((tech, index) => {
+                                    const isDecorativeCopy =
+                                        isDecorativeColumn ||
+                                        index >= technologies.length;
+
+                                    return (
+                                        <div
+                                            key={index}
+                                            className={styles.techCard}
+                                            aria-hidden={
+                                                isDecorativeCopy || undefined
+                                            }
+                                        >
+                                            <a
+                                                href={tech.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                tabIndex={
+                                                    isDecorativeCopy
+                                                        ? -1
+                                                        : undefined
+                                                }
+                                            >
+                                                <Image
+                                                    src={tech.image}
+                                                    alt=""
+                                                    width={0}
+                                                    height={0}
+                                                    loading="lazy"
+                                                />
+                                                <span>{tech.name}</span>
+                                            </a>
+                                        </div>
+                                    );
+                                })}
+                        </div>
+                    );
+                })}
             </div>
         </section>
     );

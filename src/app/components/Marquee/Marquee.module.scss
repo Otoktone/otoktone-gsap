@@ -27,6 +27,12 @@
             }
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        .marqueeTrack {
+            animation-play-state: paused;
+        }
+    }
 }
 
 @keyframes marqueeScroll {

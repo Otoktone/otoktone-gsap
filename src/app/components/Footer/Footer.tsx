@@ -128,7 +128,9 @@ const Footer = () => {
                                 }}
                             >
                                 <span className="text1">{text}</span>
-                                <span className="text2">{text}</span>
+                                <span className="text2" aria-hidden="true">
+                                    {text}
+                                </span>
                             </Link>
                         )
                     )}

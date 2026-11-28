@@ -69,19 +69,35 @@ export const projects: Project[] = [
                 <p>
                     Vortex est une application de veille technologique
                     développée avec{' '}
-                    <a href="https://symfony.com/" target="_blank">
+                    <a
+                        href="https://symfony.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Symfony
                     </a>
                     ,{' '}
-                    <a href="https://www.doctrine-project.org/" target="_blank">
+                    <a
+                        href="https://www.doctrine-project.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Doctrine
                     </a>
                     ,{' '}
-                    <a href="https://webpack.js.org/" target="_blank">
+                    <a
+                        href="https://webpack.js.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Webpack
                     </a>{' '}
                     et{' '}
-                    <a href="https://www.docker.com/" target="_blank">
+                    <a
+                        href="https://www.docker.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Docker
                     </a>
                     .
@@ -111,7 +127,11 @@ export const projects: Project[] = [
             <>
                 <p>
                     Site vitrine conçu avec{' '}
-                    <a href="https://wordpress.org/" target="_blank">
+                    <a
+                        href="https://wordpress.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Wordpress
                     </a>{' '}
                     et un thème enfant personnalisé, mettant en valeur l’univers
@@ -152,7 +172,11 @@ export const projects: Project[] = [
             <>
                 <p>
                     Site vitrine conçu avec{' '}
-                    <a href="https://wordpress.org/" target="_blank">
+                    <a
+                        href="https://wordpress.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Wordpress
                     </a>{' '}
                     et un thème entièrement personnalisé, présentant l’activité
