@@ -41,20 +41,24 @@ const Skills = () => {
     useEffect(() => {
         if (window.innerWidth >= 992) return;
 
+        const skillTriggers: ReturnType<typeof ScrollTrigger.create>[] = [];
+
         cardsRef.current.forEach((card) => {
-            ScrollTrigger.create({
-                trigger: card,
-                start: 'top 45%',
-                end: 'bottom 40%',
-                onEnter: () => card.classList.add(styles.active),
-                onLeave: () => card.classList.remove(styles.active),
-                onEnterBack: () => card.classList.add(styles.active),
-                onLeaveBack: () => card.classList.remove(styles.active),
-            });
+            skillTriggers.push(
+                ScrollTrigger.create({
+                    trigger: card,
+                    start: 'top 45%',
+                    end: 'bottom 40%',
+                    onEnter: () => card.classList.add(styles.active),
+                    onLeave: () => card.classList.remove(styles.active),
+                    onEnterBack: () => card.classList.add(styles.active),
+                    onLeaveBack: () => card.classList.remove(styles.active),
+                }),
+            );
         });
 
         return () => {
-            ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+            skillTriggers.forEach((trigger) => trigger.kill());
         };
     }, []);
 

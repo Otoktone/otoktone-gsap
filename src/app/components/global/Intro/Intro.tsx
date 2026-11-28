@@ -35,7 +35,10 @@ const Intro = () => {
                     duration: 0.2,
                     ease: 'power1.out',
                     onComplete: () => {
-                        window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+                        window.sessionStorage.setItem(
+                            INTRO_SESSION_KEY,
+                            'true'
+                        );
                         setIsVisible(false);
                     },
                 });
@@ -43,13 +46,17 @@ const Intro = () => {
             }
 
             const typingState = { characters: 0 };
-            const cursorBlink = gsap.to(cursorRef.current, {
-                opacity: 0,
-                duration: 0.45,
-                ease: 'steps(1)',
-                repeat: -1,
-                yoyo: true,
-            });
+            const cursorBlink = gsap.fromTo(
+                cursorRef.current,
+                { opacity: 0 },
+                {
+                    opacity: 1,
+                    duration: 0.45,
+                    ease: 'steps(1)',
+                    repeat: -1,
+                    yoyo: true,
+                }
+            );
             const timeline = gsap.timeline({
                 onComplete: () => {
                     window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
@@ -90,17 +97,10 @@ const Intro = () => {
     if (!isVisible) return null;
 
     return (
-        <div
-            ref={overlayRef}
-            className={styles.intro}
-            aria-hidden="true"
-        >
+        <div ref={overlayRef} className={styles.intro} aria-hidden="true">
             <div className={styles.introTitle}>
                 <span ref={textRef} className={styles.typedText} />
-                <span
-                    ref={cursorRef}
-                    className={styles.cursor}
-                />
+                <span ref={cursorRef} className={styles.cursor} />
             </div>
         </div>
     );
