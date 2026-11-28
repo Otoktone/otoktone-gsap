@@ -18,6 +18,11 @@ There is currently no dedicated test suite or test script. For changes without a
 
 Follow `.prettierrc`: four spaces, spaces rather than tabs, semicolons, single-quoted strings, and ES5 trailing commas. Use TypeScript/TSX for application code. Name React components and component files in PascalCase (for example, `HeroPortfolio.tsx`); use camelCase for helpers and data modules (for example, `textUtils.tsx`, `projectsData.tsx`). Keep styles in matching `Component.module.scss` files and use the existing route and component organization rather than creating unrelated top-level folders.
 
+### SCSS Conventions
+
+- Use the Sass color variables defined in `src/app/styles/variables.scss` instead of hard-coded hex values in SCSS. In particular, use `$black` (`#040404`), `$dark` (`#1a1a1a`), and `$white` (`#ffffff`) instead of their literal hex equivalents. Use other existing color variables when they match the intended color. Apply this rule to new components and features as well as modifications.
+- Prefer native Sass nesting for descendant selectors and elements belonging to the same component. Keep related selectors nested inside their component block instead of flattening them into independent rules. Do not mass-reformat existing files as part of unrelated work.
+
 ## Testing Guidelines
 
 No unit or integration testing framework is configured, and no test files are present. Check visual changes in the relevant route using `npm run dev`, including responsive layouts and animation behavior where applicable. Before submitting, run `npm run build` and `npm run lint`; describe any command that could not be run.
