@@ -14,6 +14,7 @@
 
 .cta {
     --cta-border-angle: 0deg;
+    --cta-surface: #{rgba($black, 0.92)};
     display: inline-flex;
     position: relative;
     isolation: isolate;
@@ -24,7 +25,7 @@
     border: 1px solid transparent;
     border-radius: 5px;
     background:
-        linear-gradient(rgba($dark, 0.92), rgba($dark, 0.92)) padding-box,
+        linear-gradient(var(--cta-surface), var(--cta-surface)) padding-box,
         conic-gradient(
                 from var(--cta-border-angle),
                 transparent 0deg 265deg,
@@ -34,6 +35,11 @@
                 transparent 350deg 360deg
             )
             border-box;
+
+    &[data-variant='contact'] {
+        --cta-surface: #{rgba($dark, 0.92)};
+    }
+
     color: rgba($white, 0.75);
     font-size: 14px;
     font-weight: 500;
@@ -88,7 +94,7 @@
 @media (prefers-reduced-motion: reduce) {
     .cta {
         background:
-            linear-gradient(rgba($dark, 0.92), rgba($dark, 0.92)) padding-box,
+            linear-gradient(var(--cta-surface), var(--cta-surface)) padding-box,
             linear-gradient(135deg, $electric, $purple) border-box;
         animation: none;
         transition: none;

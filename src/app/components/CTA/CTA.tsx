@@ -6,6 +6,7 @@ import styles from './CTA.module.scss';
 type CTACommonProps = {
     children: ReactNode;
     className?: string;
+    variant?: 'default' | 'contact';
 };
 
 type CTALinkProps = CTACommonProps &
@@ -24,24 +25,34 @@ type CTAButtonProps = CTACommonProps &
 export type CTAProps = CTALinkProps | CTAButtonProps;
 
 const CTA = (props: CTAProps) => {
-    const className = [styles.cta, props.className]
+    const { variant = 'default', ...elementProps } = props;
+    const className = [styles.cta, elementProps.className]
         .filter(Boolean)
         .join(' ');
 
-    if (props.href !== undefined) {
-        const { href, children, ...linkProps } = props;
+    if (elementProps.href !== undefined) {
+        const { href, children, ...linkProps } = elementProps;
 
         return (
-            <Link {...linkProps} href={href} className={className}>
+            <Link
+                {...linkProps}
+                href={href}
+                className={className}
+                data-variant={variant}
+            >
                 {children}
             </Link>
         );
     }
 
-    const { children, ...buttonProps } = props as CTAButtonProps;
+    const { children, ...buttonProps } = elementProps as CTAButtonProps;
 
     return (
-        <button {...buttonProps} className={className}>
+        <button
+            {...buttonProps}
+            className={className}
+            data-variant={variant}
+        >
             {children}
         </button>
     );

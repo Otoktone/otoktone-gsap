@@ -244,6 +244,7 @@ const Informations = () => {
 
                             <CTA
                                 className={styles.submitCTA}
+                                variant="contact"
                                 type="submit"
                                 disabled={!recipientEmail}
                             >
