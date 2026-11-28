@@ -32,7 +32,8 @@
                 color: transparent;
                 opacity: 0.8;
                 background-clip: text;
-                background-image: radial-gradient(
+                background-image:
+                    radial-gradient(
                         49% 81% at 45% 47%,
                         #00f0ff 0%,
                         #073aff00 100%
@@ -97,7 +98,9 @@
                 }
                 .line {
                     fill: none;
-                    transition: stroke-dasharray 400ms, stroke-dashoffset 400ms,
+                    transition:
+                        stroke-dasharray 400ms,
+                        stroke-dashoffset 400ms,
                         stroke 0.3s ease-in-out;
                     stroke: $white;
                     stroke-width: 5.5;
@@ -240,9 +243,10 @@
                         border-radius: 10px;
                         transition: box-shadow 0.35s ease-in-out;
                         &:hover {
-                            box-shadow: rgba($white, 0.1) -30px -30px 60px -12px
-                                    inset,
-                                rgba($electric, 0.15) -60px -30px 60px -18px inset;
+                            box-shadow:
+                                rgba($white, 0.1) -30px -30px 60px -12px inset,
+                                rgba($electric, 0.15) -60px -30px 60px -18px
+                                    inset;
                         }
                     }
                 }

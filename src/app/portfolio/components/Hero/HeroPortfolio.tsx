@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HeroPortfolio = () => {
     const title = 'Otoktone';
-    const subTitle = 'Portfolio';
+    const subTitle = 'Sites web et applications';
 
     const sectionRef = useRef<HTMLElement>(null);
     const backgroundRef = useRef<HTMLDivElement>(null);
@@ -50,13 +50,17 @@ const HeroPortfolio = () => {
                 <div
                     ref={backgroundRef}
                     className={styles.heroPortfolioBackground}
+                    style={{ opacity: 0 }}
+                    aria-hidden="true"
                 ></div>
-                <h1 ref={h1Ref}>
-                    <span ref={titleRef} className={styles.mainTitle}>
-                        {title}
-                    </span>
-                    <span className={styles.subTitle}>{subTitle}</span>
-                </h1>
+                <div className={styles.heroHeaderTitle}>
+                    <h1 ref={h1Ref}>
+                        <span ref={titleRef} className={styles.mainTitle}>
+                            {title}
+                        </span>
+                        <span className={styles.subTitle}>{subTitle}</span>
+                    </h1>
+                </div>
             </div>
         </section>
     );

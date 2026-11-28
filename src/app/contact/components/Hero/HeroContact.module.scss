@@ -21,26 +21,33 @@
             left: 0;
             right: 0;
             bottom: 0;
+            z-index: 0;
             opacity: 0.8;
             background-image: url('/abstract_background_contact.webp');
             background-size: cover;
             background-repeat: no-repeat;
             background-position: center;
         }
-        h1 {
-            display: flex;
-            flex-direction: column;
-            user-select: none;
-            opacity: 0.65;
-            will-change: opacity;
-            .mainTitle {
-                font-size: 12vw;
-                text-transform: uppercase;
-                font-weight: 800;
-            }
-            .subTitle {
-                font-size: 6.5vw;
-                font-weight: 300;
+        .heroHeaderTitle {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+
+            h1 {
+                display: flex;
+                flex-direction: column;
+                user-select: none;
+                opacity: 0.65;
+                will-change: opacity;
+                .mainTitle {
+                    font-size: 12vw;
+                    text-transform: uppercase;
+                    font-weight: 800;
+                }
+                .subTitle {
+                    font-size: 5vw;
+                    font-weight: 300;
+                }
             }
         }
     }
@@ -49,8 +56,13 @@
 @media (min-width: 768px) {
     #heroContact {
         .heroContactContainer {
-            h1 {
-                text-align: center;
+            .heroHeaderTitle {
+                h1 {
+                    text-align: center;
+                    .subTitle {
+                        font-size: 2.5vw;
+                    }
+                }
             }
         }
     }
@@ -59,9 +71,11 @@
 @media (min-width: 1200px) {
     #heroContact {
         .heroContactContainer {
-            h1 {
-                .subTitle {
-                    font-size: 5vw;
+            .heroHeaderTitle {
+                h1 {
+                    .subTitle {
+                        font-size: 3vw;
+                    }
                 }
             }
         }
@@ -70,7 +84,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     #heroContact {
-        .heroContactContainer h1 {
+        .heroContactContainer .heroHeaderTitle h1 {
             animation: none;
             opacity: 0.65;
             will-change: auto;

@@ -27,11 +27,15 @@ const HeroContact = () => {
                 <div
                     ref={backgroundRef}
                     className={styles.heroContactBackground}
+                    style={{ opacity: 0 }}
+                    aria-hidden="true"
                 ></div>
-                <h1 ref={h1Ref}>
-                    <span className={styles.mainTitle}>{title}</span>
-                    <span className={styles.subTitle}>{subTitle}</span>
-                </h1>
+                <div className={styles.heroHeaderTitle}>
+                    <h1 ref={h1Ref}>
+                        <span className={styles.mainTitle}>{title}</span>
+                        <span className={styles.subTitle}>{subTitle}</span>
+                    </h1>
+                </div>
             </div>
         </section>
     );

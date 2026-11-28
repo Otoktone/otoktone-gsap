@@ -21,26 +21,33 @@
             left: 0;
             right: 0;
             bottom: 0;
+            z-index: 0;
             opacity: 0.65;
             background-image: url('/abstract_background_portfolio.webp');
             background-size: cover;
             background-repeat: no-repeat;
         }
-        h1 {
-            display: flex;
-            flex-direction: column;
-            user-select: none;
-            will-change: opacity;
-            opacity: 0.65;
-            .mainTitle {
-                font-size: 12vw;
-                text-transform: uppercase;
-                font-weight: 800;
-                transform-origin: 60px 30px;
-            }
-            .subTitle {
-                font-size: 6.5vw;
-                font-weight: 300;
+        .heroHeaderTitle {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+
+            h1 {
+                display: flex;
+                flex-direction: column;
+                user-select: none;
+                will-change: opacity;
+                opacity: 0.65;
+                .mainTitle {
+                    font-size: 12vw;
+                    text-transform: uppercase;
+                    font-weight: 800;
+                    transform-origin: 60px 30px;
+                }
+                .subTitle {
+                    font-size: 5vw;
+                    font-weight: 300;
+                }
             }
         }
     }
@@ -49,10 +56,15 @@
 @media (min-width: 768px) {
     #heroPortfolio {
         .heroPortfolioContainer {
-            h1 {
-                text-align: center;
-                .mainTitle {
-                    transform-origin: center;
+            .heroHeaderTitle {
+                h1 {
+                    text-align: center;
+                    .mainTitle {
+                        transform-origin: center;
+                    }
+                    .subTitle {
+                        font-size: 2.5vw;
+                    }
                 }
             }
         }
@@ -62,9 +74,11 @@
 @media (min-width: 1200px) {
     #heroPortfolio {
         .heroPortfolioContainer {
-            h1 {
-                .subTitle {
-                    font-size: 5vw;
+            .heroHeaderTitle {
+                h1 {
+                    .subTitle {
+                        font-size: 3vw;
+                    }
                 }
             }
         }
@@ -74,7 +88,7 @@
 @media (prefers-reduced-motion: reduce) {
     #heroPortfolio {
         .heroPortfolioContainer {
-            h1 {
+            .heroHeaderTitle h1 {
                 will-change: auto;
             }
         }
