@@ -2,7 +2,15 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Next.js App Router portfolio site. Route pages live in `src/app` (`page.tsx`, `profil/`, `portfolio/`, `mentions/`, and `contact/`). Shared UI is under `src/app/components`; route-specific components sit beside their page in `components/`. Keep styles in colocated `*.module.scss` files, global styles and variables in `src/app/styles/`, and shared animation/text helpers in `src/app/utils/`. Place images, icons, and other static assets in `public/` and reference them by URL from the site root.
+This repository is a Next.js App Router portfolio site. Route pages live in `src/app` (`page.tsx`, `profil/`, `portfolio/`, `mentions/`, `accessibilite/`, and `contact/`). Shared UI is under `src/app/components`; route-specific components sit beside their page in `components/`. Keep styles in colocated `*.module.scss` files, global styles and variables in `src/app/styles/`, and shared animation/text helpers in `src/app/utils/`. Place images, icons, and other static assets in `public/` and reference them by URL from the site root.
+
+## Design System Compliance
+
+- `AGENTS.md` defines the project workflow, technical conventions, and repository-specific precautions. `DESIGN_SYSTEM.md` documents design decisions, components, styles, animations, and visual behavior.
+- Every new implementation and modification must respect both documents.
+- Before changing an existing element, consult the relevant decisions in `DESIGN_SYSTEM.md`.
+- Add durable design decisions to `DESIGN_SYSTEM.md` when relevant.
+- If the documents conflict or leave an important ambiguity, do not decide arbitrarily; report the issue before proceeding with the affected change.
 
 ## Build, Test, and Development Commands
 

@@ -57,13 +57,13 @@ Le contact e-mail passe par le composant `src/app/components/Email.tsx` : l’ad
 
 Les liens sociaux sont Facebook, Instagram et X / Twitter, avec les icônes correspondantes dans `public/icons/`. Ils ouvrent des destinations externes dans un nouvel onglet avec `noopener noreferrer`. Ils utilisent la classe globale `.blank`, donc sa flèche violette devient rose au survol. Le style global de focus visible s’applique également.
 
-Le footer a une bordure supérieure de `1px solid $dark`. Son contenu est en une colonne avec `40px` de padding et de gap ; à partir de `992px`, il adopte trois colonnes et `40px` de padding horizontal. La ligne de copyright est centrée, avec `20px` de padding bas ; son texte et ses liens sont à `15px` et `0.35` d’opacité.
+Le footer a une bordure supérieure de `1px solid $dark`. Son contenu est en une colonne avec `40px` de padding et de gap ; à partir de `992px`, il adopte trois colonnes et `40px` de padding horizontal. La ligne de copyright est centrée, avec `20px` de padding bas ; son texte et ses liens sont à `15px` et `0.5` d’opacité.
 
 ## 7. Hero
 
 Les Hero sont volontairement animés : leurs fadeIn de background et leurs animations de titre font partie de la direction artistique Otoktone. Ce sont des effets à préserver lors d’une correction technique. Ne pas les supprimer, les simplifier, les rendre statiques ou uniformiser les animations sans demande explicite, y compris au nom de la robustesse, du mouvement réduit ou du SEO.
 
-Les cinq Hero forment un ensemble cohérent et partagent la même composition DOM et la même initialisation GSAP :
+Les six Hero forment un ensemble cohérent et partagent la même composition DOM et la même initialisation GSAP :
 
 ```tsx
 <section>
@@ -79,9 +79,9 @@ Les cinq Hero forment un ensemble cohérent et partagent la même composition DO
 </section>
 ```
 
-Les noms de classes du conteneur et du background restent propres à chaque module CSS, tandis que `.heroHeaderTitle` désigne le conteneur du titre sur les cinq pages. Le conteneur principal règle la hauteur et le positionnement du Hero. Chaque composant utilise `backgroundRef` et `h1Ref`. Le background décoratif est rendu avec `style={{ opacity: 0 }}` et `aria-hidden="true"`; GSAP anime ensuite son opacité vers la cible propre à la page. Les animations sont regroupées dans `gsap.context()` et nettoyées au démontage avec `ctx.revert()`. Aucun script global ne modifie le DOM avant l’hydratation.
+Les noms de classes du conteneur et du background restent propres à chaque module CSS, tandis que `.heroHeaderTitle` désigne le conteneur du titre sur les six pages. Le conteneur principal règle la hauteur et le positionnement du Hero. Chaque composant utilise `backgroundRef` et `h1Ref`. Le background décoratif est rendu avec `style={{ opacity: 0 }}` et `aria-hidden="true"`; GSAP anime ensuite son opacité vers la cible propre à la page. Les animations sont regroupées dans `gsap.context()` et nettoyées au démontage avec `ctx.revert()`. Aucun script global ne modifie le DOM avant l’hydratation.
 
-Le `<h1 ref={h1Ref}>` contient deux spans : titre principal puis sous-titre. Les cinq titres utilisent `fadeIn(h1Ref.current, 0, 0.65, 1.6)`. L’utilitaire `fadeIn` utilise `power1.out` par défaut et, si `prefers-reduced-motion` est actif, applique directement l’opacité finale. Portfolio conserve en plus son ScrollTrigger de défilement propre au titre principal. Ne pas modifier ces conventions ni rendre les backgrounds statiques sans demande explicite ; toute évolution doit préserver la cohérence de l’ensemble et les effets spécifiques indiqués ci-dessous.
+Le `<h1 ref={h1Ref}>` contient deux spans : titre principal puis sous-titre. Les six titres utilisent `fadeIn(h1Ref.current, 0, 0.65, 1.6)`. L’utilitaire `fadeIn` utilise `power1.out` par défaut et, si `prefers-reduced-motion` est actif, applique directement l’opacité finale. Portfolio conserve en plus son ScrollTrigger de défilement propre au titre principal. Ne pas modifier ces conventions ni rendre les backgrounds statiques sans demande explicite ; toute évolution doit préserver la cohérence de l’ensemble et les effets spécifiques indiqués ci-dessous.
 
 ### Accueil
 
@@ -125,6 +125,15 @@ Le `<h1 ref={h1Ref}>` contient deux spans : titre principal puis sous-titre. Les
 - **Structure :** `section#heroMentions` → `.heroMentionsContainer` → `.heroMentionsBackground[aria-hidden="true"]` et `.heroHeaderTitle` → `h1` → `.mainTitle` et `.subTitle`.
 - **Fond :** `public/abstract_background_mentions.webp`, couvrant le conteneur, positionné à droite, opacité `0.35`.
 - **Responsive :** hauteur `100vh`, minimum `50vh`, padding horizontal `40px`. Titre principal `12vw`, sous-titre `6.5vw`, puis `5vw` à `1200px`; texte centré dès `768px`.
+- **Effets :** le background utilise `fadeIn(backgroundRef.current, 0, 0.35, 1.6)` et le titre `fadeIn(h1Ref.current, 0, 0.65, 1.6)`.
+- **Mouvement réduit :** `fadeIn` applique immédiatement les opacités finales.
+
+### Accessibilité
+
+- **Composant :** `src/app/accessibilite/components/Hero/HeroAccessibilite.tsx` et `HeroAccessibilite.module.scss`.
+- **Structure :** `section#heroAccessibilite` → `.heroAccessibiliteContainer` → `.heroAccessibiliteBackground[aria-hidden="true"]` et `.heroHeaderTitle` → `h1` → `.mainTitle` et `.subTitle`.
+- **Fond :** image prévue à `public/abstract_background_accessibilite.webp`, couvrant le conteneur, positionnée à droite, opacité `0.35`. Le fichier image reste à fournir.
+- **Responsive :** reprend les dimensions et règles de typographie du Hero Mentions.
 - **Effets :** le background utilise `fadeIn(backgroundRef.current, 0, 0.35, 1.6)` et le titre `fadeIn(h1Ref.current, 0, 0.65, 1.6)`.
 - **Mouvement réduit :** `fadeIn` applique immédiatement les opacités finales.
 
