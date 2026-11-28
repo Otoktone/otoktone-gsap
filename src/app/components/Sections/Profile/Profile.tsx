@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import { useRef, useState, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -8,18 +8,12 @@ gsap.registerPlugin(ScrollToPlugin);
 
 import Image from 'next/image';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 
 import styles from './Profile.module.scss';
 import { prefersReducedMotion } from '@/app/utils/animation';
 
-const LightPillar = dynamic(() => import('./LightPillar'), {
-    ssr: false,
-});
-
 const Profile = () => {
     const textRef = useRef<HTMLDivElement | null>(null);
-    const sectionRef = useRef<HTMLElement | null>(null);
 
     const birthDate: Date = new Date('1988-11-25');
     const ageDiffMs: number = Date.now() - birthDate.getTime();
@@ -30,12 +24,6 @@ const Profile = () => {
     const hasInitializedText = useRef(false);
 
     const [isOpen, setIsOpen] = useState(false);
-    const [isMobile, setIsMobile] = useState<boolean | null>(null);
-
-    const isLighthouse =
-        typeof window !== 'undefined' &&
-        (window.navigator.webdriver === true ||
-            window.location.search.includes('lighthouse'));
 
     useLayoutEffect(() => {
         const el = textRef.current;
@@ -133,31 +121,8 @@ const Profile = () => {
         }
     }, [isOpen]);
 
-    useEffect(() => {
-        setIsMobile(window.innerWidth < 768);
-    }, []);
-
     return (
-        <section ref={sectionRef} id={styles.profile}>
-            <div className={styles.lightPillarBackground}>
-                {/* LightPillar component - source: https://reactbits.dev/backgrounds/light-pillar */}
-                {isMobile === false && !isLighthouse && (
-                    <LightPillar
-                        topColor="#00f0ff"
-                        bottomColor="#FF6EC7"
-                        intensity={1}
-                        rotationSpeed={0.4}
-                        glowAmount={0.002}
-                        pillarWidth={4}
-                        pillarHeight={0.4}
-                        noiseIntensity={0}
-                        pillarRotation={45}
-                        interactive={false}
-                        mixBlendMode="normal"
-                        quality="low"
-                    />
-                )}
-            </div>
+        <section id={styles.profile}>
             <div className={styles.profileContainer}>
                 <div className={styles.contentProfile}>
                     <div className={styles.contentImageProfile}>

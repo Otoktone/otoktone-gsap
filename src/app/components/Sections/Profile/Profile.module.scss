@@ -6,39 +6,33 @@
     width: 100%;
     overflow: hidden;
     border-top: 1px solid $dark;
-    .lightPillarBackground {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        height: auto;
-        min-height: 100%;
-        z-index: 1;
-        opacity: 1;
-        & > div {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 800px;
-        }
 
-        canvas {
-            width: 100% !important;
-            height: 100% !important;
-            min-height: 800px;
-        }
+    &::before {
+        position: absolute;
+        content: '';
+        inset: -32px;
+        z-index: 1;
+        pointer-events: none;
+        filter: blur(32px);
+        background-image:
+            radial-gradient(
+                ellipse at center,
+                rgba($purple, 0.1) 0%,
+                transparent 65%
+            ),
+            radial-gradient(
+                ellipse at center,
+                rgba($electric, 0.08) 0%,
+                transparent 62%
+            );
+        background-size: 75% 80%, 70% 75%;
+        background-repeat: no-repeat;
+        background-position: 0% 0%, 100% 100%;
+        animation: profileAmbientGradient 26s ease-in-out infinite alternate;
     }
+
     .profileContainer {
         display: grid;
-        background: linear-gradient(
-            160deg,
-            rgba(0, 0, 0, 1) 0%,
-            rgba(255, 110, 199, 0.18) 25%,
-            rgba(0, 0, 0, 1) 50%,
-            rgba(0, 240, 255, 0.1) 75%,
-            rgba(0, 0, 0, 1) 100%
-        );
         width: 100%;
         position: relative;
         max-width: 1400px;
@@ -133,13 +127,21 @@
     }
 }
 
+@keyframes profileAmbientGradient {
+    0% {
+        background-position: 0% 0%, 100% 100%;
+    }
+    50% {
+        background-position: 28% 72%, 72% 24%;
+    }
+    100% {
+        background-position: 72% 32%, 18% 78%;
+    }
+}
+
 @media (min-width: 992px) {
     #profile {
-        .lightPillarBackground {
-            opacity: 0.35;
-        }
         .profileContainer {
-            background: transparent;
             .contentProfile {
                 flex-direction: row;
                 .contentImageProfile {
