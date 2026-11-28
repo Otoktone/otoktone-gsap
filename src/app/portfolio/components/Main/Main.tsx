@@ -76,6 +76,10 @@ const Main = () => {
 
     return (
         <section id={styles.mainPortfolio}>
+            <h2 className={styles.mainPortfolioHeading}>
+                Otoktone | Alexandre Desmot | Développeur Web Vannes |
+                Réalisations
+            </h2>
             <div className={styles.mainPortfolioContainer}>
                 {projects.map((project, index) => (
                     <article key={index} className={styles.projectCard}>

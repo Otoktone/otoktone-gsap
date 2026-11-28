@@ -6,7 +6,19 @@
     width: 100%;
     overflow: hidden;
     border-top: 1px solid $dark;
-
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: -10%;
+        right: -10%;
+        width: clamp(250px, 25vw, 500px);
+        height: clamp(250px, 25vw, 500px);
+        background-image: url('/oda_white.svg');
+        background-repeat: no-repeat;
+        background-size: contain;
+        opacity: 0.05;
+        z-index: -1;
+    }
     .footerContainer {
         display: grid;
         width: 100%;
@@ -15,7 +27,6 @@
         padding: 40px 20px;
         margin: auto;
         gap: 40px;
-
         .footerHeader {
             h2 {
                 width: fit-content;
@@ -51,18 +62,15 @@
                         #ff0000ff 100%
                     );
             }
-
             h3 {
                 font-weight: 300;
                 opacity: 0.6;
                 user-select: none;
             }
-
             .infos {
                 padding-top: 20px;
                 display: flex;
                 gap: 10px;
-
                 a {
                     display: flex;
                     width: fit-content;
@@ -73,11 +81,9 @@
                     border: 2px solid $dark;
                     border-radius: 10px;
                     transition: box-shadow 0.35s ease-in-out;
-
                     img {
                         opacity: 0.75;
                     }
-
                     &:hover {
                         box-shadow:
                             rgba($white, 0.1) -30px -30px 60px -12px inset,
@@ -86,20 +92,16 @@
                 }
             }
         }
-
         .socials,
         .legals {
             display: flex;
             flex-direction: column;
             gap: 20px;
-
             a {
                 overflow: clip;
-
                 img {
                     opacity: 0.75;
                 }
-
                 span {
                     &:nth-child(2) {
                         position: absolute;
@@ -109,12 +111,10 @@
             }
         }
     }
-
     .copyright {
         display: flex;
         justify-content: center;
         padding: 0 10px 20px 10px;
-
         span,
         a {
             color: rgba($color: $white, $alpha: 0.5);
@@ -128,17 +128,14 @@
         .footerContainer {
             padding: 40px 40px 60px;
             grid-template-columns: repeat(3, 1fr);
-
             .socials,
             .legals {
                 padding-top: 0;
                 margin: 0 auto;
             }
-
             .legals {
                 align-self: start;
             }
-
             .socials {
                 width: 100%;
                 align-items: end;
