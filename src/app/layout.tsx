@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: '/preview.jpg',
+                url: '/preview.png',
                 width: 1200,
                 height: 630,
                 alt: 'Aperçu du site Otoktone | Alexandre Desmot | Développeur Web Vannes',
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
             "Alexandre Desmot | Développeur Web à Vannes. Conception, développement et intégration d'applications web. Création de sites et hébergement en France.",
         images: [
             {
-                url: '/preview.jpg',
+                url: '/preview.png',
                 width: 1200,
                 height: 630,
                 alt: 'Aperçu du site Otoktone | Alexandre Desmot | Développeur web Vannes',
