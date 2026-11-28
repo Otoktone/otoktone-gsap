@@ -26,14 +26,7 @@ const ScrollUp = () => {
     }, []);
 
     const scrollToTop = () => {
-        window.scrollTo({
-            left: 0,
-            top: 0,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
-                .matches
-                ? 'auto'
-                : 'smooth',
-        });
+        window.scrollTo(0, 0);
     };
 
     return (
