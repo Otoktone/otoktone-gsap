@@ -1,0 +1,96 @@
+@use './../../../styles/variables.scss' as *;
+
+#heroAccessibilite {
+    display: grid;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    .heroAccessibiliteContainer {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 50vh;
+        padding-inline: 40px;
+        margin: auto;
+
+        .heroAccessibiliteBackground {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.35;
+            background-image: url('/abstract_background_accessibilite.webp');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: right;
+        }
+
+        .heroHeaderTitle {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+
+            h1 {
+                display: flex;
+                flex-direction: column;
+                user-select: none;
+                opacity: 0.65;
+                will-change: opacity;
+
+                .mainTitle {
+                    font-size: 12vw;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                }
+
+                .subTitle {
+                    font-size: 5vw;
+                    font-weight: 300;
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    #heroAccessibilite {
+        .heroAccessibiliteContainer {
+            .heroHeaderTitle {
+                h1 {
+                    text-align: center;
+
+                    .subTitle {
+                        font-size: 2.5vw;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    #heroAccessibilite {
+        .heroAccessibiliteContainer {
+            .heroHeaderTitle {
+                h1 {
+                    .subTitle {
+                        font-size: 3vw;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #heroAccessibilite {
+        .heroAccessibiliteContainer .heroHeaderTitle h1 {
+            animation: none;
+            opacity: 0.65;
+            will-change: auto;
+        }
+    }
+}

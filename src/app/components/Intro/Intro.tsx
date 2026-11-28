@@ -95,13 +95,13 @@ const Intro = () => {
             className={styles.intro}
             aria-hidden="true"
         >
-            <h1 className={styles.introTitle}>
+            <div className={styles.introTitle}>
                 <span ref={textRef} className={styles.typedText} />
                 <span
                     ref={cursorRef}
                     className={styles.cursor}
                 />
-            </h1>
+            </div>
         </div>
     );
 };

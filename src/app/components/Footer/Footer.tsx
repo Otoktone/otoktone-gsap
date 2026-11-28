@@ -114,14 +114,22 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className={styles.legals}>
-                    {['Profil', 'Portfolio', 'Contact', 'Mentions légales'].map(
+                    {[
+                        'Profil',
+                        'Portfolio',
+                        'Contact',
+                        'Mentions légales',
+                        'Accessibilité',
+                    ].map(
                         (text, i) => (
                             <Link
                                 key={text}
                                 href={`/${
                                     text === 'Mentions légales'
                                         ? 'mentions'
-                                        : text.toLowerCase()
+                                        : text === 'Accessibilité'
+                                          ? 'accessibilite'
+                                          : text.toLowerCase()
                                 }`}
                                 ref={(el) => {
                                     if (el) linksRef.current[i] = el;

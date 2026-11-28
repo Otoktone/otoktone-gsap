@@ -1,0 +1,67 @@
+@use './../../../styles/variables.scss' as *;
+
+#contentAccessibilite {
+    padding: 40px 0;
+    border-top: 1px solid $dark;
+    background-size: 100% 100%;
+    background-position: 0 0;
+    background-image:
+        radial-gradient(
+            250px 250px at 65% 55%,
+            rgba($electric, 0.28) 0%,
+            rgba($electric, 0) 100%
+        ),
+        radial-gradient(
+            225px 225px at 83% 35%,
+            rgba($purple, 0.24) 0%,
+            rgba($purple, 0) 100%
+        ),
+        radial-gradient(
+            150px 150px at 80% 50%,
+            rgba($pink, 0.16) 0%,
+            rgba($pink, 0) 100%
+        );
+
+    .accessibiliteContainer {
+        position: relative;
+        max-width: 1200px;
+        padding: 40px;
+        margin: auto;
+
+        h2 {
+            color: rgba($white, 0.8);
+
+            &:not(:first-of-type) {
+                margin-top: 40px;
+            }
+        }
+
+        p {
+            margin-top: 20px;
+        }
+
+        &::before {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+            border-top: 1px solid rgba($white, 0.75);
+            border-left: 1px solid rgba($white, 0.75);
+            content: '';
+            transition: all 0.35s ease-in-out;
+        }
+
+        &::after {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            width: 10px;
+            height: 10px;
+            border-right: 1px solid rgba($white, 0.75);
+            border-bottom: 1px solid rgba($white, 0.75);
+            content: '';
+            transition: all 0.35s ease-in-out;
+        }
+    }
+}
