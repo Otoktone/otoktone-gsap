@@ -60,6 +60,10 @@ const Skills = () => {
 
     return (
         <section id={styles.skills}>
+            <h2 className={styles.skillsHeading}>
+                Otoktone | Alexandre Desmot | Développeur Web Vannes |
+                Compétences
+            </h2>
             <div className={styles.skillsContainer}>
                 {skills.map((skill, index) => (
                     <div

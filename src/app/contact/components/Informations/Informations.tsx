@@ -44,7 +44,7 @@ const Informations = () => {
         <section id={styles.informations}>
             <div className={styles.informationsContainer}>
                 <header className={styles.contactHeader}>
-                    <h3>Comment me contacter ?</h3>
+                    <h2>Comment me contacter ?</h2>
                     <p>
                         Vous pouvez me contacter par email, téléphone ou via les
                         réseaux sociaux.
@@ -56,7 +56,7 @@ const Informations = () => {
                         className={styles.contactMethods}
                         aria-labelledby="contact-methods-title"
                     >
-                        <h4 id="contact-methods-title">Contact</h4>
+                        <h3 id="contact-methods-title">Contact</h3>
                         <ul>
                             <li>
                                 <Image
@@ -106,7 +106,7 @@ const Informations = () => {
                             </li>
                         </ul>
 
-                        <h4 className={styles.socialTitle}>Réseaux sociaux</h4>
+                        <h3 className={styles.socialTitle}>Réseaux sociaux</h3>
                         <ul>
                             <li>
                                 <Image

@@ -1,4 +1,4 @@
-@use "../../styles/variables.scss" as *;
+@use '../../styles/variables.scss' as *;
 
 #footer {
     display: grid;
@@ -24,7 +24,32 @@
                 color: transparent;
                 opacity: 0.8;
                 background-clip: text;
-                background-image: radial-gradient(49% 81% at 45% 47%, #00f0ff 0%, #073AFF00 100%), radial-gradient(113% 91% at 17% -2%, #6A0DAD 1%, #FF000000 99%), radial-gradient(142% 91% at 83% 7%, #FF6EC7 1%, #FF000000 99%), radial-gradient(142% 91% at -6% 74%, #1a1a1a 1%, #FF000000 99%), radial-gradient(142% 91% at 111% 84%, #1a1a1a 0%, #FF0000FF 100%);
+                background-image:
+                    radial-gradient(
+                        49% 81% at 45% 47%,
+                        #00f0ff 0%,
+                        #073aff00 100%
+                    ),
+                    radial-gradient(
+                        113% 91% at 17% -2%,
+                        #6a0dad 1%,
+                        #ff000000 99%
+                    ),
+                    radial-gradient(
+                        142% 91% at 83% 7%,
+                        #ff6ec7 1%,
+                        #ff000000 99%
+                    ),
+                    radial-gradient(
+                        142% 91% at -6% 74%,
+                        #1a1a1a 1%,
+                        #ff000000 99%
+                    ),
+                    radial-gradient(
+                        142% 91% at 111% 84%,
+                        #1a1a1a 0%,
+                        #ff0000ff 100%
+                    );
             }
 
             h3 {
@@ -54,7 +79,9 @@
                     }
 
                     &:hover {
-                        box-shadow: rgba($white, 0.1) -30px -30px 60px -12px inset, rgba($electric, 0.15) -60px -30px 60px -18px inset;
+                        box-shadow:
+                            rgba($white, 0.1) -30px -30px 60px -12px inset,
+                            rgba($electric, 0.15) -60px -30px 60px -18px inset;
                     }
                 }
             }
@@ -99,7 +126,7 @@
 @media (min-width: 992px) {
     #footer {
         .footerContainer {
-            padding: 40px;
+            padding: 40px 40px 60px;
             grid-template-columns: repeat(3, 1fr);
 
             .socials,

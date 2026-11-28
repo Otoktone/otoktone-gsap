@@ -10,7 +10,7 @@ const ContentMentions = () => {
         <section id={styles.contentMentions}>
             <div className={styles.mentionsContainer}>
                 {/* eslint-disable react/no-unescaped-entities */}
-                <h3>1. Éditeur du site</h3>
+                <h2>1. Éditeur du site</h2>
                 <p>
                     Le site <Link href={'/'}>Otoktone.fr</Link> est édité par :
                     <br />
@@ -21,7 +21,7 @@ const ContentMentions = () => {
                     <br />
                     Téléphone : <a href={`tel:${phone}`}>{phone}</a>
                 </p>
-                <h3>2. Hébergement</h3>
+                <h2>2. Hébergement</h2>
                 <p>
                     Le site <Link href={'/'}>Otoktone.fr</Link> est hébergé par
                     :
@@ -46,7 +46,7 @@ const ContentMentions = () => {
                         https://www.scaleway.com
                     </a>
                 </p>
-                <h3>3. Propriété intellectuelle</h3>
+                <h2>3. Propriété intellectuelle</h2>
                 <p>
                     L'ensemble des contenus présents sur le site{' '}
                     <Link href={'/'}>Otoktone.fr</Link> (textes, images, logos,
@@ -66,7 +66,7 @@ const ContentMentions = () => {
                     modification des contenus sans autorisation préalable est
                     interdite.
                 </p>
-                <h3>4. Données personnelles et cookies</h3>
+                <h2>4. Données personnelles et cookies</h2>
                 <p>
                     Le site <Link href={'/'}>Otoktone.fr</Link> utilise Google
                     Tag Manager pour collecter des statistiques anonymes sur
@@ -83,7 +83,7 @@ const ContentMentions = () => {
                         activables par consentement).
                     </li>
                 </ul>
-                <h3>5. Responsabilité</h3>
+                <h2>5. Responsabilité</h2>
                 <p>
                     L'éditeur du site s'efforce de fournir des informations à
                     jour et exactes, mais ne saurait être tenu responsable :
@@ -103,14 +103,14 @@ const ContentMentions = () => {
                         au site.
                     </li>
                 </ul>
-                <h3>6. Liens hypertextes</h3>
+                <h2>6. Liens hypertextes</h2>
                 <p>
                     Le site <Link href={'/'}>Otoktone.fr</Link> peut contenir
                     des liens vers des sites tiers. L'éditeur du site n'a aucun
                     contrôle sur ces derniers et ne saurait être tenu
                     responsable de leur contenu.
                 </p>
-                <h3>7. Contact</h3>
+                <h2>7. Contact</h2>
                 <p>
                     Une page dédiée est disponible pour toute demande de{' '}
                     <a href="/contact">contact</a>.

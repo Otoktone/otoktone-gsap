@@ -118,30 +118,28 @@ const Footer = () => {
                         'Profil',
                         'Portfolio',
                         'Contact',
-                        'Mentions légales',
                         'Accessibilité',
-                    ].map(
-                        (text, i) => (
-                            <Link
-                                key={text}
-                                href={`/${
-                                    text === 'Mentions légales'
-                                        ? 'mentions'
-                                        : text === 'Accessibilité'
-                                          ? 'accessibilite'
-                                          : text.toLowerCase()
-                                }`}
-                                ref={(el) => {
-                                    if (el) linksRef.current[i] = el;
-                                }}
-                            >
-                                <span className="text1">{text}</span>
-                                <span className="text2" aria-hidden="true">
-                                    {text}
-                                </span>
-                            </Link>
-                        )
-                    )}
+                        'Mentions légales',
+                    ].map((text, i) => (
+                        <Link
+                            key={text}
+                            href={`/${
+                                text === 'Mentions légales'
+                                    ? 'mentions'
+                                    : text === 'Accessibilité'
+                                      ? 'accessibilite'
+                                      : text.toLowerCase()
+                            }`}
+                            ref={(el) => {
+                                if (el) linksRef.current[i] = el;
+                            }}
+                        >
+                            <span className="text1">{text}</span>
+                            <span className="text2" aria-hidden="true">
+                                {text}
+                            </span>
+                        </Link>
+                    ))}
                 </div>
 
                 <div className={styles.socials}>
