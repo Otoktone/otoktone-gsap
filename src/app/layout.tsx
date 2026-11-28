@@ -2,6 +2,8 @@ import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { Geist, Geist_Mono, Ubuntu } from 'next/font/google';
+import Intro from '@/app/components/Intro/Intro';
+
 const Header = dynamic(() => import('@/app/components/Header/Header'));
 const Footer = dynamic(() => import('@/app/components/Footer/Footer'));
 const CookieBanner = dynamic(
@@ -98,6 +100,7 @@ export default function RootLayout({
             <body
                 className={`${geistSans.variable} ${geistMono.variable} ${ubuntu.variable}`}
             >
+                <Intro />
                 <Header />
                 <main>{children}</main>
                 <Footer />

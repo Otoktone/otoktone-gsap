@@ -91,31 +91,52 @@
 
     .idCard {
         position: relative;
-        border: 1px solid rgba($electric, 0.2);
-        background: #080f14;
-        clip-path: polygon(
-            0 0,
-            calc(100% - 24px) 0,
-            100% 24px,
-            100% 100%,
-            24px 100%,
-            0 calc(100% - 24px)
+        min-width: 0;
+        border: 2px solid $dark;
+        border-radius: 5px;
+        background: linear-gradient(
+            145deg,
+            rgba($black, 0.96) 0%,
+            rgba($dark, 0.9) 72%,
+            rgba($electric, 0.02) 100%
         );
+        box-shadow: 0px 5px 18px hsla(0, 0%, 80%, 0.1);
 
         // Scanlines overlay
         &::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba($electric, 0.012) 2px,
-                rgba($electric, 0.012) 4px
-            );
+            border-radius: inherit;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba($electric, 0.035),
+                    transparent 42%
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba($electric, 0.012) 2px,
+                    rgba($electric, 0.012) 4px
+                );
             pointer-events: none;
             z-index: 0;
+        }
+
+        &::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45px;
+            height: 2px;
+            border-radius: 1px;
+            background-color: $dark;
+            box-shadow: 0 0 2px $dark;
+            content: '';
+            pointer-events: none;
+            z-index: 2;
         }
     }
 
@@ -131,15 +152,15 @@
     .cornerTl {
         top: 0;
         left: 0;
-        border-top: 2px solid $electric;
-        border-left: 2px solid $electric;
+        border-top: 2px solid $dark;
+        border-left: 2px solid $dark;
     }
 
     .cornerBr {
         bottom: 0;
         right: 0;
-        border-bottom: 2px solid $electric;
-        border-right: 2px solid $electric;
+        border-bottom: 2px solid $dark;
+        border-right: 2px solid $dark;
     }
 
     // Header
@@ -148,7 +169,8 @@
         justify-content: space-between;
         align-items: center;
         padding: 12px 20px;
-        border-bottom: 1px solid rgba($electric, 0.12);
+        border-bottom: 1px solid rgba($white, 0.12);
+        background: rgba($black, 0.3);
         position: relative;
         z-index: 1;
         flex-wrap: wrap;
@@ -157,9 +179,9 @@
 
     .idHeaderLabel {
         font-family: $font-geist-mono;
-        font-size: 10px;
-        letter-spacing: 3px;
-        color: rgba($electric, 0.45);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: rgba($electric, 0.8);
         text-transform: uppercase;
     }
 
@@ -167,7 +189,7 @@
         font-family: $font-geist-mono;
         font-size: 11px;
         letter-spacing: 4px;
-        color: $electric;
+        color: rgba($pink, 0.8);
         border: 1px solid $electric;
         padding: 4px 14px;
         position: relative;
@@ -204,20 +226,16 @@
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        border-bottom: 1px solid rgba($electric, 0.12);
+        border-bottom: 2px solid $dark;
+        background: rgba($black, 0.3);
     }
 
     .photoFrame {
         position: relative;
         overflow: hidden;
-        border: 1px solid rgba($electric, 0.25);
-        clip-path: polygon(
-            0 0,
-            calc(100% - 12px) 0,
-            100% 12px,
-            100% 100%,
-            0 100%
-        );
+        border: 2px solid $dark;
+        border-radius: 4px;
+        background: rgba($black, 0.42);
         width: 160px;
         height: 180px;
 
@@ -252,7 +270,7 @@
         font-family: $font-geist-mono;
         font-size: 9px;
         letter-spacing: 2px;
-        color: rgba($electric, 0.35);
+        color: rgba($white, 0.58);
         text-align: center;
         text-transform: uppercase;
         line-height: 1.6;
@@ -262,10 +280,10 @@
     .idNumber {
         font-family: $font-geist-mono;
         font-size: 9px;
-        color: rgba($electric, 0.3);
+        color: rgba($white, 0.58);
         letter-spacing: 1px;
         text-align: center;
-        border-top: 1px solid rgba($electric, 0.08);
+        border-top: 1px solid rgba($white, 0.12);
         padding-top: 10px;
         width: 100%;
         margin: 0;
@@ -276,18 +294,21 @@
         padding: 8px 24px;
         display: flex;
         flex-direction: column;
+        gap: 10px;
     }
 
     .dataRow {
         display: grid;
         grid-template-columns: 140px 1fr;
-        border-bottom: 1px solid rgba($electric, 0.06);
-        padding: 12px 0;
+        border: 2px solid $dark;
+        border-radius: 4px;
+        background: rgba($black, 0.3);
+        padding: 12px 14px;
         align-items: start;
         gap: 12px;
 
         &.dataRowLast {
-            border-bottom: none;
+            border-bottom: 2px solid $dark;
         }
     }
 
@@ -295,7 +316,7 @@
         font-family: $font-geist-mono;
         font-size: 10px;
         letter-spacing: 2px;
-        color: rgba($electric, 0.4);
+        color: rgba($white, 0.58);
         text-transform: uppercase;
         padding-top: 2px;
     }
@@ -303,8 +324,9 @@
     .dataVal {
         font-family: $font-geist-mono;
         font-size: 13px;
-        color: rgba($electric, 0.85);
+        color: rgba($white, 0.9);
         position: relative;
+        overflow-wrap: anywhere;
 
         // Effet glitch sur le premier champ
         &::before {
@@ -322,24 +344,24 @@
             content: '█';
             animation: cursor 1s step-end infinite;
             font-size: 11px;
-            color: $electric;
+            color: rgba($electric, 0.75);
             margin-left: 3px;
         }
     }
 
     .dataSmall {
         font-size: 11px;
-        color: rgba($electric, 0.65);
+        color: rgba($white, 0.72);
         line-height: 1.8;
     }
 
     .dataMuted {
-        color: rgba($electric, 0.4);
+        color: rgba($white, 0.58);
         font-size: 11px;
     }
 
     .dataSep {
-        color: rgba($electric, 0.3);
+        color: rgba($electric, 0.8);
         margin: 0 1px;
     }
 
@@ -357,7 +379,8 @@
 
     // Footer
     .idFooter {
-        border-top: 1px solid rgba($electric, 0.12);
+        border-top: 1px solid rgba($white, 0.12);
+        background: rgba($black, 0.3);
         padding: 10px 20px;
         display: flex;
         justify-content: space-between;
@@ -365,8 +388,8 @@
         gap: 6px;
         font-family: $font-geist-mono;
         font-size: 9px;
-        color: rgba($electric, 0.25);
-        letter-spacing: 2px;
+        color: rgba($white, 0.58);
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         position: relative;
         z-index: 1;
@@ -391,6 +414,16 @@
     }
 }
 
+@media (max-width: 639px) {
+    #infoProfile {
+        .dataRow {
+            grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+            gap: 8px;
+            padding: 10px;
+        }
+    }
+}
+
 @media (min-width: 992px) {
     #infoProfile {
         .infoProfileContainer {
@@ -407,7 +440,6 @@
 
         .dataRow {
             grid-template-columns: 160px 1fr;
-            padding: 14px 0;
         }
 
         .dataVal {
