@@ -1,0 +1,31 @@
+@use '../../styles/variables.scss' as *;
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: $black;
+    .introTitle {
+        display: flex;
+        color: $white;
+        font-family: inherit;
+        font-size: clamp(3rem, 12vw, 10rem);
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+        .typedText {
+            display: inline-block;
+        }
+        .cursor {
+            display: inline-block;
+            width: 0.06em;
+            height: 0.85em;
+            align-self: center;
+            background: $white;
+        }
+    }
+}
