@@ -29,7 +29,7 @@ Follow `.prettierrc`: four spaces, spaces rather than tabs, semicolons, single-q
 ### SCSS Conventions
 
 - Use the Sass color variables defined in `src/app/styles/variables.scss` instead of hard-coded hex values in SCSS. In particular, use `$black` (`#040404`), `$dark` (`#1a1a1a`), and `$white` (`#ffffff`) instead of their literal hex equivalents. Use other existing color variables when they match the intended color. Apply this rule to new components and features as well as modifications.
-- Prefer native Sass nesting for descendant selectors and elements belonging to the same component. Keep related selectors nested inside their component block instead of flattening them into independent rules. Do not mass-reformat existing files as part of unrelated work.
+- Native Sass nesting is mandatory when creating or modifying SCSS. Nest descendant selectors and elements belonging to the same component inside their parent selector; use `&` for pseudo-classes and pseudo-elements (for example, `&:hover` and `&::before`). Nest media queries inside the relevant component selector when that improves readability. Before completing any task that creates or modifies SCSS, inspect the changed styles and verify that related selectors follow this convention. Do not mass-reformat existing files as part of unrelated work.
 
 ## Testing Guidelines
 

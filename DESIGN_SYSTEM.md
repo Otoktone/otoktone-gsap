@@ -25,15 +25,15 @@ Le mot-symbole « Otoktone » du header et du footer est actuellement du texte H
 
 ## 3. Header
 
-Le composant `src/app/components/Header/Header.tsx` rend un `<header>` fixe contenant `Navbar`. Il est placé à `top: 10px`, pleine largeur, avec `z-index: 98` ; à partir de `768px`, le décalage haut passe à `20px`. Le header est animé à l’apparition par `fadeIn` dans ce composant.
+Le composant `src/app/components/global/Header/Header.tsx` rend un `<header>` fixe contenant `Navbar`. Il est placé à `top: 10px`, pleine largeur, avec `z-index: 98` ; à partir de `768px`, le décalage haut passe à `20px`. Le header est animé à l’apparition par `fadeIn` dans ce composant.
 
-Le logo textuel se trouve dans `src/app/components/Navbar/Navbar.tsx` et ses règles dans `Navbar.module.scss`. Il est en capitales, Geist, `20px`, poids `300`, opacité `0.8`, et utilise le fond en gradients décrit plus haut pour obtenir sa coloration. Aucun asset image de logo n’est utilisé dans ce lien.
+Le logo textuel se trouve dans `src/app/components/global/Navbar/Navbar.tsx` et ses règles dans `Navbar.module.scss`. Il est en capitales, Geist, `20px`, poids `300`, opacité `0.8`, et utilise le fond en gradients décrit plus haut pour obtenir sa coloration. Aucun asset image de logo n’est utilisé dans ce lien.
 
 Le conteneur principal a un fond `$black`, une bordure de `1px solid $dark`, un rayon de `20px` et un padding vertical de `10px` avec `20px` horizontal (puis `10px` horizontal à partir de `1200px`). La navigation est limitée à `1400px`.
 
 ## 4. Navigation
 
-La navigation principale est rendue dans `src/app/components/Navbar/Navbar.tsx` : Accueil (`/`), Portfolio (`/portfolio`), Profil (`/profil`) et Contact (`/contact`). Le chemin courant ajoute la classe active et `aria-current="page"` ; les règles ne donnent pas de traitement visuel distinct à cette classe active.
+La navigation principale est rendue dans `src/app/components/global/Navbar/Navbar.tsx` : Accueil (`/`), Portfolio (`/portfolio`), Profil (`/profil`) et Contact (`/contact`). Le chemin courant ajoute la classe active et `aria-current="page"` ; les règles ne donnent pas de traitement visuel distinct à cette classe active.
 
 Chaque lien contient deux copies du texte (`.text1`, `.text2`) superposées verticalement. Les liens ont une hauteur de `1.1em` et la seconde copie commence à `top: 100%`, en dehors de la zone découpée par `overflow: clip`. `animateLinks` dans `src/app/utils/animation.ts` découpe les deux textes avec SplitType et anime les caractères au survol et au focus : la première ligne monte de `110%`, la seconde de `100%`, sur `0.35s`, avec un échelonnement de `0.015s` et `power2.out`. Ce décalage resserre légèrement les deux lignes en fin de transition. L’animation est nettoyée au démontage. En réduction de mouvement, `animateLinks` ne l’installe pas.
 
@@ -49,11 +49,13 @@ Les boutons GitHub et LinkedIn utilisent `public/icons/github.svg` et `public/ic
 
 Le style global `:focus-visible` dessine un contour cyan de `2px`, décalé de `4px`, avec une lueur `0 0 10px rgba($electric, 0.35)`. La sélection de texte a un fond blanc à `0.8` d’opacité et un texte `$dark`.
 
+Le bouton global `src/app/components/global/ScrollUp/ScrollUp.tsx` utilise `ScrollButton.module.scss` : diamètre `48px`, bordure `2px solid $dark` et fond `$black` à `0.9` d’opacité. Il est fixe à `24px` du bas et de la droite, apparaît après `400px` de défilement et reste au-dessous de la bannière de cookies (`z-index: 98`). Il remonte au haut du document avec un défilement fluide, passe en comportement `auto` sous `prefers-reduced-motion` et applique une respiration discrète au bouton entier, désactivée lorsque le mouvement réduit est demandé.
+
 ## 6. Footer
 
-`src/app/components/Footer/Footer.tsx` rend le pied de page ; ses styles sont dans `Footer.module.scss`. Le logo est le même mot « Otoktone » en texte capitales, poids `200`, opacité `0.8`, transparent et coloré par les gradients décrits dans la section Identité visuelle. Il n’emploie pas d’image.
+`src/app/components/global/Footer/Footer.tsx` rend le pied de page ; ses styles sont dans `Footer.module.scss`. Le logo est le même mot « Otoktone » en texte capitales, poids `200`, opacité `0.8`, transparent et coloré par les gradients décrits dans la section Identité visuelle. Il n’emploie pas d’image.
 
-Le contact e-mail passe par le composant `src/app/components/Email.tsx` : l’adresse `alexandre.desmot@otoktone.fr` est reconstruite côté client, puis le lien `mailto:` apparaît. Tant que ce JavaScript n’a pas tourné, ce lien n’est pas rendu. Le téléphone est un lien `tel:+33635443347`. Les deux liens affichent des icônes de `public/icons/mail.svg` et `phone.svg` de `20 × 20px`; les boutons ont padding `20px`, bordure de `2px solid $dark`, rayon `10px`. Les icônes ont une opacité de `0.75`. Au survol, la même combinaison d’ombres internes blanche et cyan que les boutons sociaux du header est appliquée.
+Le contact e-mail passe par le composant `src/app/components/global/Email.tsx` : l’adresse `alexandre.desmot@otoktone.fr` est reconstruite côté client, puis le lien `mailto:` apparaît. Tant que ce JavaScript n’a pas tourné, ce lien n’est pas rendu. Le téléphone est un lien `tel:+33635443347`. Les deux liens affichent des icônes de `public/icons/mail.svg` et `phone.svg` de `20 × 20px`; les boutons ont padding `20px`, bordure de `2px solid $dark`, rayon `10px`. Les icônes ont une opacité de `0.75`. Au survol, la même combinaison d’ombres internes blanche et cyan que les boutons sociaux du header est appliquée.
 
 Les liens sociaux sont Facebook, Instagram et X / Twitter, avec les icônes correspondantes dans `public/icons/`. Ils ouvrent des destinations externes dans un nouvel onglet avec `noopener noreferrer`. Ils utilisent la classe globale `.blank`, donc sa flèche violette devient rose au survol. Le style global de focus visible s’applique également.
 
@@ -85,7 +87,7 @@ Le `<h1 ref={h1Ref}>` contient deux spans : titre principal puis sous-titre. Les
 
 ### Accueil
 
-- **Composant :** `src/app/components/Sections/Hero/Hero.tsx` et `Hero.module.scss`.
+- **Composant :** `src/app/components/sections/Hero/Hero.tsx` et `Hero.module.scss`.
 - **Structure :** `section#hero` → `.heroHeaderContainer` → `.heroBackground[aria-hidden="true"]` et `.heroHeaderTitle` → `h1` → `.mainTitle` et `.subTitle`.
 - **Fond :** `public/abstract_background_home.webp`, défini une seule fois comme background CSS sur l’élément dédié. Hyperspeed n’est pas intégré ni chargé dans ce hero.
 - **Responsive :** hauteur `100dvh` avec minimum `100vh`; padding titre `40px`, puis `80px` à partir de `768px`. Le titre principal est `12vw`; le sous-titre `3.5vw`, puis `2.5vw` à `768px` et `2vw` à `1200px`. L’image utilise `background-size: cover` et `background-position: right` à tous les breakpoints.
@@ -143,7 +145,7 @@ Les trois présentations ci-dessous sont indépendantes. Elles ont des contenus,
 
 ### Skill Card — Homepage
 
-**Sources :** `src/app/components/Sections/Skills/Skills.tsx` et `Skills.module.scss`.
+**Sources :** `src/app/components/sections/Skills/Skills.tsx` et `Skills.module.scss`.
 
 **Rôle et structure :** la section rend une `div.skillsContainer` contenant cinq `div.skillCard`. Chaque carte présente un `<h3>` (intitulé) et un `<p>` (description courte). Les données sont locales au composant. Il ne s’agit pas d’un `<article>` et la carte n’est pas un lien.
 
@@ -159,7 +161,7 @@ Cette card de compétence est une vignette textuelle sans image, alors que les d
 
 ### Project Article — Homepage
 
-**Sources :** `src/app/components/Sections/Project/Project.tsx` et `Project.module.scss`.
+**Sources :** `src/app/components/sections/Project/Project.tsx` et `Project.module.scss`.
 
 **Rôle et structure :** cette section met en avant trois projets codés directement dans le JSX, dans l’ordre Otoktone, Vortex, FRED GAFFORI. Chaque `article.projectArticle` contient `.projectTitle` (titre `<h4>`, sous-titre `<h5>`, stack `.projectTitleStack` et son `<span>`), `.projectImage` (`next/image`, dimensions déclarées `650 × 315`, lazy loading) et `.projectContent` (paragraphe). La description comprend des liens intégrés ; l’article lui-même n’est pas un lien. Les sous-titres passent par `splitText`. Aucun GSAP ou ScrollTrigger de carte n’est défini dans ce composant.
 
@@ -198,7 +200,7 @@ Le conteneur fait `max-width: 1400px`, avec padding `40px 20px` et gap `40px` su
 
 ## 9. Effets visuels et animations
 
-Les utilitaires partagés sont dans `src/app/utils/animation.ts` : `fadeIn`, `fadeInStaggered` et `animateLinks`. Ils consultent `prefers-reduced-motion`. Plusieurs animations de page utilisent GSAP et ScrollTrigger ; leurs différences sont documentées dans chaque hero ci-dessus. Le composant Hyperspeed et ses réglages résident dans `src/app/components/Sections/Hero/`.
+Les utilitaires partagés sont dans `src/app/utils/animation.ts` : `fadeIn`, `fadeInStaggered` et `animateLinks`. Ils consultent `prefers-reduced-motion`. Plusieurs animations de page utilisent GSAP et ScrollTrigger ; leurs différences sont documentées dans chaque hero ci-dessus. Le composant Hyperspeed et ses réglages résident dans `src/app/components/sections/Hero/`.
 
 Les transitions récurrentes clairement identifiables sont `0.35s` pour les boutons et certains liens, `0.5s` pour le soulignement des liens de paragraphe, et `0.35s` pour l’ouverture du menu mobile. Les autres durées varient selon l’effet et sont spécifiées près de leurs composants.
 

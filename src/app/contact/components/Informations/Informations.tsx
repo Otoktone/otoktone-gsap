@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import Image from 'next/image';
-import CTA from '@/app/components/CTA/CTA';
+import CTA from '@/app/components/global/CTA/CTA';
 import styles from './Informations.module.scss';
 
 const Informations = () => {

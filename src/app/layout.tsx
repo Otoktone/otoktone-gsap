@@ -2,13 +2,14 @@ import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { Geist, Geist_Mono, Ubuntu } from 'next/font/google';
-import Intro from '@/app/components/Intro/Intro';
-import Marquee from '@/app/components/Marquee/Marquee';
+import Intro from '@/app/components/global/Intro/Intro';
+import Marquee from '@/app/components/global/Marquee/Marquee';
+import ScrollUp from '@/app/components/global/ScrollUp/ScrollUp';
 
-const Header = dynamic(() => import('@/app/components/Header/Header'));
-const Footer = dynamic(() => import('@/app/components/Footer/Footer'));
+const Header = dynamic(() => import('@/app/components/global/Header/Header'));
+const Footer = dynamic(() => import('@/app/components/global/Footer/Footer'));
 const CookieBanner = dynamic(
-    () => import('@/app/components/CookieBanner/CookieBanner')
+    () => import('@/app/components/global/CookieBanner/CookieBanner')
 );
 import './styles/main.scss';
 
@@ -112,6 +113,7 @@ export default function RootLayout({
                 <Marquee />
                 <Footer />
                 <CookieBanner />
+                <ScrollUp />
                 <GoogleTagManager gtmId={GTM} />
             </body>
         </html>

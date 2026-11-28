@@ -1,0 +1,12 @@
+.scrollUp {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 98;
+    &[hidden] {
+        display: none;
+    }
+    .scrollUpArrow {
+        transform: rotate(180deg);
+    }
+}

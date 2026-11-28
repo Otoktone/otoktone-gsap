@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import Email from '@/app/components/Email';
+import Email from '@/app/components/global/Email';
 import styles from './ContentMentions.module.scss';
 
 const ContentMentions = () => {

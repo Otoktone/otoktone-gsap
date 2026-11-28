@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from 'react';
-import Navbar from '@/app/components/Navbar/Navbar';
+import Navbar from '@/app/components/global/Navbar/Navbar';
 import { fadeIn } from '@/app/utils/animation';
 import styles from './Header.module.scss';
 
