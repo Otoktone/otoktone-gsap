@@ -1,0 +1,11 @@
+# Otoktone
+
+Otoktone est le portfolio d'Alexandre Desmot, développeur web à Vannes, en Bretagne. Le site présente son profil, ses projets et ses moyens de contact. Le contenu est principalement en français.
+
+## Pages principales
+
+- [Accueil](https://otoktone.fr/): présentation d'Otoktone et projets mis en avant.
+- [Profil](https://otoktone.fr/profil/): parcours et informations sur Alexandre Desmot.
+- [Portfolio](https://otoktone.fr/portfolio/): projets et réalisations.
+- [Contact](https://otoktone.fr/contact/): coordonnées et formulaire de contact.
+- [Mentions légales](https://otoktone.fr/mentions/): informations légales du site.
