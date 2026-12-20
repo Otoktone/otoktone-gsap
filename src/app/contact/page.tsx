@@ -1,14 +1,11 @@
-import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { createPageMetadata } from '@/app/seoMetadata';
 
-export const metadata: Metadata = {
-    title: 'Alexandre Desmot | Otoktone | Contact',
-    description:
-        'Contactez Alexandre Desmot, développeur web en Bretagne à Vannes et fondateur du site Otoktone',
-    alternates: {
-        canonical: '/contact',
-    },
-};
+export const metadata = createPageMetadata(
+    'Alexandre Desmot | Otoktone | Contact',
+    'Contactez Alexandre Desmot, développeur web en Bretagne à Vannes et fondateur du site Otoktone',
+    '/contact/',
+);
 
 const HeroContact = dynamic(
     () => import('@/app/contact/components/Hero/HeroContact')

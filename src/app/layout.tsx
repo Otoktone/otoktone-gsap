@@ -15,6 +15,51 @@ import './styles/main.scss';
 
 const GTM: string = 'GTM-KMBJZDN5';
 
+const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': 'https://otoktone.fr/#website',
+            name: 'Otoktone',
+            alternateName: 'Otoktone - Alexandre Desmot',
+            url: 'https://otoktone.fr/',
+            description:
+                "Otoktone est le portfolio d'Alexandre Desmot, présentant son profil, ses projets et ses compétences en conception et développement d'applications web.",
+            inLanguage: 'fr-FR',
+            image: 'https://otoktone.fr/preview.png',
+            publisher: { '@id': 'https://otoktone.fr/#person' },
+        },
+        {
+            '@type': 'Person',
+            '@id': 'https://otoktone.fr/#person',
+            name: 'Alexandre Desmot',
+            alternateName: 'Otoktone',
+            url: 'https://otoktone.fr/',
+            jobTitle: "Concepteur Développeur d'Applications Web",
+            image: 'https://otoktone.fr/otoktone_alexandre_profile.webp',
+            knowsAbout: [
+                'Conception et développement d’applications web',
+                'JavaScript',
+                'TypeScript',
+                'React',
+                'Next.js',
+                'PHP',
+                'Symfony',
+                'WordPress',
+                'GSAP',
+            ],
+            sameAs: [
+                'https://github.com/Otoktone/',
+                'https://fr.linkedin.com/in/alexandre-desmot-145a34182',
+                'https://www.facebook.com/alexotoktone/',
+                'https://www.instagram.com/otoktone.fr/',
+                'https://x.com/otoktonefr',
+            ],
+        },
+    ],
+};
+
 const geistSans = Geist({
     variable: '--font-geist-sans',
     subsets: ['latin'],
@@ -106,6 +151,15 @@ export default function RootLayout({
                     Aller au contenu
                 </a>
                 <Intro />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(structuredData).replace(
+                            /</g,
+                            '\\u003c',
+                        ),
+                    }}
+                />
                 <Header />
                 <main id="main-content" tabIndex={-1}>
                     {children}

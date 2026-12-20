@@ -1,14 +1,11 @@
-import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { createPageMetadata } from '@/app/seoMetadata';
 
-export const metadata: Metadata = {
-    title: "Alexandre Desmot | Otoktone | Profil d'un développeur web",
-    description:
-        "Découvrir le profil d'Alexandre Desmot, développeur web et fondateur du site Otoktone.fr",
-    alternates: {
-        canonical: '/profil',
-    },
-};
+export const metadata = createPageMetadata(
+    "Alexandre Desmot | Otoktone | Profil d'un développeur web",
+    "Découvrir le profil d'Alexandre Desmot, développeur web et fondateur du site Otoktone.fr",
+    '/profil/',
+);
 
 const HeroProfile = dynamic(
     () => import('@/app/profil/components/Hero/HeroProfile')

@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { createPageMetadata } from '@/app/seoMetadata';
 
-export const metadata: Metadata = {
-    title: 'Accessibilité | Otoktone',
-    description:
-        "Déclaration d'accessibilité du site Otoktone et état de l'évaluation selon le RGAA.",
-    alternates: {
-        canonical: '/accessibilite',
-    },
-};
+export const metadata = createPageMetadata(
+    'Accessibilité | Otoktone',
+    "Déclaration d'accessibilité du site Otoktone et état de l'évaluation selon le RGAA.",
+    '/accessibilite/',
+);
 
 const HeroAccessibilite = dynamic(
     () => import('@/app/accessibilite/components/Hero/HeroAccessibilite')
