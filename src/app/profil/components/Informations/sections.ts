@@ -13,7 +13,7 @@ export const infoSections = [
             {
                 title: 'Accessibilité',
                 description:
-                    'Prise en compte des bonnes pratiques d’accessibilité (contrastes, navigation clavier, structure sémantique), et sensibilisation aux normes RGAA.',
+                    'Prise en compte des bonnes pratiques d’accessibilité : navigation au clavier, structure sémantique et compatibilité avec les technologies d’assistance. Sensibilisation aux recommandations du RGAA.',
             },
             {
                 title: 'Outils de design',
@@ -36,6 +36,11 @@ export const infoSections = [
             {
                 title: 'CMS',
                 description: 'WordPress (thèmes personnalisés, ACF, WP CLI)',
+            },
+            {
+                title: 'WordPress',
+                description:
+                    'Conception et développement de sites WordPress sur mesure',
             },
             {
                 title: 'Back-end',
