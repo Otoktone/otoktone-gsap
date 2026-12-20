@@ -1,8 +1,8 @@
 .scrollUp {
     position: fixed;
     right: 24px;
-    bottom: 24px;
-    z-index: 98;
+    bottom: 48px;
+    z-index: 97;
     &[hidden] {
         display: none;
     }
