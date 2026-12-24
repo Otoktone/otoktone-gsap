@@ -210,8 +210,19 @@ Les seuils présents comprennent `768px`, `992px` et `1200px`. Ils sont écrits 
 
 ## 11. Conventions et éléments restant à définir
 
+### Pages de contenu
+
+Les pages éditoriales et informatives (actuellement Mentions légales et Accessibilité) utilisent le socle global `src/app/styles/contentPages.scss`, chargé par le point d’entrée unique `src/app/styles/main.scss`. Le layout importe uniquement `main.scss` pour les styles globaux. Chaque page applique `contentPage` à sa section et `contentPage__container` à son conteneur de contenu. Les composants de route gardent leur contenu et leur structure HTML ; ils ne portent pas de copie locale des règles communes.
+
+Le socle définit la largeur maximale de `1200px`, les espacements de section et de conteneur, la bordure supérieure, les trois halos atmosphériques, les titres `h2`, les paragraphes, les listes et les angles décoratifs du conteneur. Le padding horizontal du conteneur est réduit à `28px` sous `600px`. La typographie et les liens héritent des règles globales, y compris le focus visible et le comportement de lien défini dans `globals.scss`.
+
+Le fond atmosphérique est la seule variante commune autorisée à ce stade : un halo `$electric` dominant, accompagné de halos `$purple` et `$pink`, avec les opacités et positions déclarées dans `contentPages.scss`. Il doit rester discret derrière le texte et réutiliser exclusivement les couleurs de la palette. Toute évolution future des halos se fait dans cette définition partagée, sans redéclaration par page. Les variantes typographiques ou décoratives propres à une page ne sont à ajouter que lorsqu’un besoin de contenu le justifie.
+
+Pour créer une page de contenu, importer et appliquer les deux classes existantes dans sa structure, puis garder dans son composant uniquement le contenu et les particularités réellement nécessaires. Ne pas recopier le fond ou les règles éditoriales dans un CSS Module de route.
+
 - Les styles de composants sont organisés dans des CSS Modules Sass colocalisés, avec variables partagées importées depuis `src/app/styles/variables.scss`.
-- Les styles globaux, couleurs de focus, typographie du document, styles de liens et règles de base sont dans `src/app/styles/globals.scss`.
+- `src/app/styles/main.scss` est l’unique point d’entrée des styles globaux et charge `variables.scss`, `globals.scss` et `contentPages.scss` avec Sass `@use`. `layout.tsx` importe uniquement ce fichier.
+- Les styles globaux, couleurs de focus, typographie du document, styles de liens et règles de base sont définis dans `src/app/styles/globals.scss`.
 - Il n’existe pas d’échelle centralisée de tailles de texte ou d’espacements ; les tailles sont définies au composant, souvent en `vw`.
 - Les rayons clairement réutilisés ici sont `20px` pour le conteneur du header et `10px` pour les boutons de contact/réseaux. Aucun token global de rayon n’est déclaré.
 - L’ombre de référence du conteneur de navigation est `0px 5px 18px hsla(0, 0%, 80%, 0.1)` : décalage horizontal `0`, vertical `5px`, flou `18px`, couleur blanche/grise à `10%`. Elle n’est pas déclarée comme variable partagée. Les boutons sociaux du header et les liens de contact du footer partagent une autre ombre interne au survol : `rgba($white, 0.1) -30px -30px 60px -12px inset` et `rgba($electric, 0.15) -60px -30px 60px -18px inset`.

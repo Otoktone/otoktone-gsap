@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import styles from './ContentAccessibilite.module.scss';
 
 const ContentAccessibilite = () => {
     return (
-        <section id={styles.contentAccessibilite}>
-            <div className={styles.accessibiliteContainer}>
+        <section className="contentPage">
+            <div className="contentPage__container">
                 <h2>1. Engagement en faveur de l&apos;accessibilité</h2>
                 <p>
                     Otoktone s&apos;efforce de rendre ses contenus et ses

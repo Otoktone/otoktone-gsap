@@ -1,6 +1,6 @@
-@use './../../../styles/variables.scss' as *;
+@use './variables.scss' as *;
 
-#contentAccessibilite {
+.contentPage {
     padding: 40px 0;
     border-top: 1px solid $dark;
     background-size: 100% 100%;
@@ -22,7 +22,7 @@
             rgba($pink, 0) 100%
         );
 
-    .accessibiliteContainer {
+    &__container {
         position: relative;
         max-width: 1200px;
         padding: 40px;
@@ -40,28 +40,43 @@
             margin-top: 20px;
         }
 
-        &::before {
+        ul,
+        ol {
+            margin-top: 20px;
+            padding-left: 1.5em;
+        }
+
+        li + li {
+            margin-top: 0.5em;
+        }
+
+        &::before,
+        &::after {
             position: absolute;
-            top: 20px;
-            left: 20px;
             width: 10px;
             height: 10px;
-            border-top: 1px solid rgba($white, 0.75);
-            border-left: 1px solid rgba($white, 0.75);
+            border-color: rgba($white, 0.75);
+            border-style: solid;
             content: '';
             transition: all 0.35s ease-in-out;
         }
 
+        &::before {
+            top: 20px;
+            left: 20px;
+            border-width: 1px 0 0 1px;
+        }
+
         &::after {
-            position: absolute;
             right: 20px;
             bottom: 20px;
-            width: 10px;
-            height: 10px;
-            border-right: 1px solid rgba($white, 0.75);
-            border-bottom: 1px solid rgba($white, 0.75);
-            content: '';
-            transition: all 0.35s ease-in-out;
+            border-width: 0 1px 1px 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__container {
+            padding: 32px 28px;
         }
     }
 }

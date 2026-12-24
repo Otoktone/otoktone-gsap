@@ -1,14 +1,13 @@
 import Link from 'next/link';
 
 import Email from '@/app/components/global/Email';
-import styles from './ContentMentions.module.scss';
 
 const ContentMentions = () => {
     const phone: string = '+33635443347';
 
     return (
-        <section id={styles.contentMentions}>
-            <div className={styles.mentionsContainer}>
+        <section className="contentPage">
+            <div className="contentPage__container">
                 {/* eslint-disable react/no-unescaped-entities */}
                 <h2>1. Éditeur du site</h2>
                 <p>
