@@ -89,7 +89,7 @@ Le `<h1 ref={h1Ref}>` contient deux spans : titre principal puis sous-titre. Les
 
 - **Composant :** `src/app/components/sections/Hero/Hero.tsx` et `Hero.module.scss`.
 - **Structure :** `section#hero` → `.heroHeaderContainer` → `.heroBackground[aria-hidden="true"]` et `.heroHeaderTitle` → `h1` → `.mainTitle` et `.subTitle`.
-- **Fond :** `public/abstract_background_home.webp`, défini une seule fois comme background CSS sur l’élément dédié. Hyperspeed n’est pas intégré ni chargé dans ce hero.
+- **Fond :** `public/abstract_background_home.webp`, défini une seule fois comme background CSS sur l’élément dédié.
 - **Responsive :** hauteur `100dvh` avec minimum `100vh`; padding titre `40px`, puis `80px` à partir de `768px`. Le titre principal est `12vw`; le sous-titre `3.5vw`, puis `2.5vw` à `768px` et `2vw` à `1200px`. L’image utilise `background-size: cover` et `background-position: right` à tous les breakpoints.
 - **Effets :** `fadeIn(backgroundRef.current, 0, 0.75, 1.8)` anime le background vers `0.75` sur `1.8s` (`power1.out`). Le titre utilise `fadeIn(h1Ref.current, 0, 0.65, 1.6)`.
 - **Mouvement réduit :** le helper applique directement les cibles d’opacité.
@@ -200,7 +200,7 @@ Le conteneur fait `max-width: 1400px`, avec padding `40px 20px` et gap `40px` su
 
 ## 9. Effets visuels et animations
 
-Les utilitaires partagés sont dans `src/app/utils/animation.ts` : `fadeIn`, `fadeInStaggered` et `animateLinks`. Ils consultent `prefers-reduced-motion`. Plusieurs animations de page utilisent GSAP et ScrollTrigger ; leurs différences sont documentées dans chaque hero ci-dessus. Le composant Hyperspeed et ses réglages résident dans `src/app/components/sections/Hero/`.
+Les utilitaires partagés sont dans `src/app/utils/animation.ts` : `fadeIn`, `fadeInStaggered` et `animateLinks`. Ils consultent `prefers-reduced-motion`. Plusieurs animations de page utilisent GSAP et ScrollTrigger ; leurs différences sont documentées dans chaque hero ci-dessus.
 
 Les transitions récurrentes clairement identifiables sont `0.35s` pour les boutons et certains liens, `0.5s` pour le soulignement des liens de paragraphe, et `0.35s` pour l’ouverture du menu mobile. Les autres durées varient selon l’effet et sont spécifiées près de leurs composants.
 
